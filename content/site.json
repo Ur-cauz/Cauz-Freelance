@@ -105,7 +105,7 @@
     "title": "Cauz | Cauzlab — Apps, Home Lab & IoT Projects",
     "description": "Cauz’s portfolio on Cauzlab: web apps, bots, ESP32 projects and C-LAB, a home server with a custom control panel and phone display.",
     "url": "https://www.cauzlab.in",
-    "ogImage": "https://www.cauzlab.in/og.png",
-    "ogImageAlt": "C-LAB: homelab, infra, automation, apps. Cauz, developer and computer science student."
+    "ogImage": "https://www.cauzlab.in/social/home-mint-coral-v1.png",
+    "ogImageAlt": "Cauzlab. My home server. The tools I build for it. Mint and coral design with a control panel preview using demo data."
   }
 }
