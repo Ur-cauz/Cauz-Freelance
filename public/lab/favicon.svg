@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
-  <title id="t">C-LAB</title>
-  <style>.c{fill:#E8EDF2}.l{fill:#8FB3D9}@media (prefers-color-scheme: light){.c{fill:#1B2636}.l{fill:#3F6A99}}</style>
-  <path class="c" d="M64 16 L240 16 L200 56 L80.57 56 L56 80.57 L56 175.43 L80.57 200 L176 200 L136 240 L64 240 L16 192 L16 64 Z"/><path class="l" d="M80 80 L120 80 L120 136 L240 136 L200 176 L90.51 176 L80 165.49 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" rx="52" fill="#0e1b1a"/><path fill="#b8eed7" d="M205.287 58.41 A104 104 0 1 0 205.287 197.59 A18 18 0 0 0 178.534 173.501 A68 68 0 1 1 178.534 82.499 A18 18 0 0 0 205.287 58.41 Z"/><path fill="#ecaa94" d="M116 78 Q130 78 130 92 V138 H160 Q174 138 174 152 Q174 166 160 166 H116 Q102 166 102 152 V92 Q102 78 116 78 Z M234 128 A14 14 0 1 1 206 128 A14 14 0 1 1 234 128 Z"/></svg>

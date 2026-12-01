@@ -1,6 +1,6 @@
 # Site content
 
-All copy on https://cauz.is-a.dev comes from the three JSON files in this folder.
+Portfolio profile, project and service copy comes from the three JSON files in this folder. Homepage interface labels also live in `app/page.tsx`; the public lab and walkthrough copy live in `public/lab/index.html` and `public/lab/build.html`.
 Edit them (by hand or from the homelab dashboard), commit, and Vercel redeploys.
 
 Every file is validated by `lib/content.ts` during `next build`. If a field is

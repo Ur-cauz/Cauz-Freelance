@@ -1,10 +1,10 @@
 {
   "name": "Cauz",
   "role": "Developer & Computer Science student · Networking & IoT",
-  "headline": "I make useful things feel like magic.",
-  "intro": "Hey, I’m Cauz. I build websites, playful tools, and systems that make a little more room for good ideas.",
-  "about": "I like figuring things out by building them. Some days that means a web app, other days it means debugging a network, wiring up an IoT device, or trying to make a board do exactly what I told it to do. I’m a computer science student with hands-on experience in networking and IoT. I’m still learning, but I’m very much in the habit of making things real.",
-  "now": "Currently tinkering with web tools, automation experiments, and anything that makes everyday work feel less repetitive.",
+  "headline": "C-LAB: my home server and the tools I built for it.",
+  "intro": "I’m Cauz, a computer science student working on web apps, networking and IoT. C-LAB is my home server setup: media, storage, monitoring and backups, with a control panel and a dedicated phone display.",
+  "about": "I learn by building and maintaining things I use. C-LAB gives me a place to work on networking, containers, storage and recovery. Alongside the lab, I build web apps, bots and ESP32 projects, and I’m working on Rispense for Android.",
+  "now": "Working on C-LAB’s control panel and phone display, alongside Rispense for Android.",
   "email": "urcauzz@gmail.com",
   "socials": [
     {
@@ -49,7 +49,7 @@
     },
     {
       "title": "IoT & embedded",
-      "note": "From a rough idea to a device that actually works on your network.",
+      "note": "ESP32 projects, device interfaces and local networking.",
       "items": [
         "ESP32",
         "Embedded C/C++",
@@ -59,7 +59,7 @@
     },
     {
       "title": "Hosting on my own lab",
-      "note": "I self-host websites, bots, databases and game servers, monitored 24/7 with daily backups. Happy to run yours too.",
+      "note": "Small websites, bots and game servers on C-LAB. Capacity, backups and support are agreed per project.",
       "items": [
         "Websites",
         "Bots",
@@ -89,7 +89,7 @@
     },
     {
       "title": "I build it",
-      "copy": "Find the real friction, then turn it into something people genuinely enjoy using."
+      "copy": "I build the agreed features, share progress and test the result before handover."
     }
   ],
   "contactServices": [
@@ -100,10 +100,10 @@
     "Hosting on C-LAB",
     "Something else"
   ],
-  "footerNote": "Man idk why i built this, but here you go. Hope this does the work well. >''< :p",
+  "footerNote": "Built and maintained by Cauz.",
   "seo": {
-    "title": "Cauz | Developer, Computer Science Student, Networking & IoT",
-    "description": "Cauz builds websites, web apps, Discord and Telegram bots and IoT projects, with a background in networking, and runs a self-hosted homelab (C-LAB) with live status. Start a project or ask about hosting.",
+    "title": "Cauz — C-LAB, apps and hardware projects",
+    "description": "Inside C-LAB: a home server, custom control panel and always-on phone display. Screenshots, build decisions, public status, and other projects by Cauz.",
     "url": "https://cauz.is-a.dev",
     "ogImage": "https://cauz.is-a.dev/og.png",
     "ogImageAlt": "C-LAB: homelab, infra, automation, apps. Cauz, developer and computer science student."

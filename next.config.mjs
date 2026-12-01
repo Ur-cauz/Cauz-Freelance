@@ -64,7 +64,7 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    return [{ source: "/lab", destination: "/lab/index.html" }];
+    return [{ source: "/lab/build", destination: "/lab/build.html" }, { source: "/lab", destination: "/lab/index.html" }];
   }
 };
 

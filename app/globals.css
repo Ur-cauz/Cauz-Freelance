@@ -1,6 +1,7 @@
 /* Look and feel: the control panel's own tokens and component CSS, copied verbatim into public/ and shared with /lab. */
 @import "../public/tokens.css";
 @import "../public/panel.css";
+@import "../public/showcase.css";
 
 @tailwind base;
 @tailwind components;

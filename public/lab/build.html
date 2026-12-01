@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>How I built C-LAB — Cauz</title>
+  <meta name="description" content="A walkthrough of C-LAB: the custom control panel, always-on phone display, storage flow and backup decisions. Interface screenshots use sample data.">
+  <link rel="canonical" href="https://cauz.is-a.dev/lab/build">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How I built C-LAB — Cauz">
+  <meta property="og:description" content="The interfaces and decisions behind my home lab, with screenshots of the control panel and phone display.">
+  <meta property="og:url" content="https://cauz.is-a.dev/lab/build">
+  <meta property="og:image" content="https://cauz.is-a.dev/lab/images/control-panel.png">
+  <meta property="og:image:alt" content="C-LAB control panel interface preview using sample data">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/lab/favicon.svg">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/panel.css">
+  <link rel="stylesheet" href="/showcase.css">
+  <script src="/lab/build.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="build-shell">
+  <header class="build-nav"><a class="build-brand" href="/">CAUZ / C-LAB</a><nav aria-label="Main navigation"><a href="/lab">Public status</a><a href="/#work">Other projects</a><button class="btn" type="button" id="build-theme" hidden>Change theme</button></nav></header>
+  <main id="main" class="build-article" tabindex="-1">
+    <p class="proof-label">Build walkthrough · December 2026</p>
+    <h1>How I built C-LAB.</h1>
+    <p class="build-intro">C-LAB is my home lab. I use it for media, files, DNS and game servers. I built the control panel and phone display to see what needs attention, follow transfers and manage the services in one place.</p>
+    <p class="muted">I use existing software for the services themselves. My work is in connecting them, writing the interfaces and automation, and maintaining the setup.</p>
+    <nav class="build-index" aria-label="Walkthrough sections"><a href="#control-panel">Control panel</a><a href="#phone">Phone display</a><a href="#storage">Storage</a><a href="#recovery">Recovery</a><a href="#public-view">Public view</a></nav>
+
+    <section id="control-panel" class="build-section" aria-labelledby="panel-title">
+      <p class="proof-label">01 / Control panel</p><h2 id="panel-title">Control panel</h2>
+      <p>A server can have healthy containers and still have a failed upload or an old backup. The overview separates alerts, active work, resource use and service availability, so those problems have a place to show up.</p>
+      <figure><a href="/lab/images/control-panel.png" aria-label="Open full-size control panel preview"><img src="/lab/images/control-panel.png" width="1512" height="1150" alt="Control panel overview: Needs attention, Active work and Resources, rendered with sample data" fetchpriority="high"></a><figcaption>Actual interface code, rendered with sample data. The values shown are not live lab readings.</figcaption></figure>
+      <div class="build-notes"><div><h3>Daily navigation</h3><p>Cards and tables serve different jobs. Filters and view preferences stay in place when I return. Explore and the keyboard shortcut make the less-used pages reachable without filling the main screen.</p></div><div><h3>Service controls</h3><p>Opening an app and managing its container are separate actions. Details, logs and terminals stay close to the service; destructive actions keep their confirmation steps.</p></div></div>
+    </section>
+
+    <section id="phone" class="build-section" aria-labelledby="phone-title">
+      <p class="proof-label">02 / Phone display</p><h2 id="phone-title">Phone status display</h2>
+      <p>The landscape view keeps resources on the left, transfers and playback in the middle, and alerts and backup status on the right. Upload activity gets its own space instead of disappearing into a storage total.</p>
+      <figure><a href="/lab/images/phone-status.png" aria-label="Open full-size phone status preview"><img src="/lab/images/phone-status.png" width="940" height="423" alt="Landscape phone display showing sample upload activity, playback, resource readings and backup status" loading="lazy"></a><figcaption>Browser preview at 940 × 423 CSS pixels, with sample data. This is not a photograph of the device.</figcaption></figure>
+      <div class="build-notes"><div><h3>Touch when needed</h3><p>Tap a card to expand its details. Swipe between Status and Clock / Calendar. The screen stays read-only; it has no service controls.</p></div><div><h3>Quiet at night</h3><p>Automatic night colours run from 22:00 to 07:00 in the display’s local time. Day and Night overrides are available on the screen.</p></div></div>
+      <figure><a href="/lab/images/phone-calendar.png" aria-label="Open full-size clock and calendar preview"><img src="/lab/images/phone-calendar.png" width="940" height="423" alt="Phone clock and monthly calendar page in night colours" loading="lazy"></a><figcaption>The second page: local clock, monthly calendar and display controls.</figcaption></figure>
+      <p>Missing data stays missing. A successful refresh does not make every source current, and one zero-speed reading does not prove an upload has stalled. The interface shows freshness and progress only when the source supplies them.</p>
+    </section>
+
+    <section id="storage" class="build-section" aria-labelledby="storage-title">
+      <p class="proof-label">03 / Storage</p><h2 id="storage-title">Media and storage</h2>
+      <p>The media setup combines local storage, Teldrive and Jellyfin. I added status reporting around the transfer flow so I can distinguish available capacity from work still in progress.</p>
+      <ol class="build-flow" aria-label="Media preparation flow"><li><strong>Cloud copy</strong>The existing cloud copy remains available.</li><li><strong>Local preparation</strong>A selected title can be copied to local storage for playback.</li><li><strong>Release local space</strong>The prepared local copy can be removed while retaining the cloud original.</li></ol>
+      <p>This lets me prepare a title locally without creating a second library item to manage. Transfer reporting exposes the filename, operation and available progress information; it does not make up an ETA when the source cannot provide one.</p>
+    </section>
+
+    <section id="recovery" class="build-section" aria-labelledby="recovery-title">
+      <p class="proof-label">04 / Recovery</p><h2 id="recovery-title">Backups and recovery</h2>
+      <p>Backup status belongs beside the services it protects. I keep the outcome and last successful backup visible, and keep recovery details in the control panel.</p>
+      <div class="build-notes"><div><h3>Checksums and restore checks</h3><p>A checksum can confirm that an archive matches its recorded hash. It cannot prove the application will recover. I treat isolated restore checks as separate evidence.</p></div><div><h3>Changes with a way back</h3><p>Before changing a running interface, I keep a copy of the previous files, test the new version and record what changed. Browser checks and checks on the physical phone are recorded separately.</p></div></div>
+      <p>This is a home lab on a single workstation and a residential connection. Power, network and maintenance interruptions remain part of running it.</p>
+    </section>
+
+    <section id="public-view" class="build-section" aria-labelledby="public-title">
+      <p class="proof-label">05 / Public view</p><h2 id="public-title">Public status, private controls</h2>
+      <p>The public status page reads a published snapshot. It does not connect visitors to the control panel. The screenshots here use sample data, and the public feed leaves out private addresses, file paths and account details.</p>
+      <p>The private panel, phone display and public status page have different access roles. Showing the work does not require exposing the controls.</p>
+      <p><a href="/lab">Open the public status page →</a></p>
+    </section>
+  </main>
+  <footer class="build-footer"><a href="/">Back to portfolio</a><a href="/?topic=hosting&amp;source=lab#contact">Ask about hosting</a><a href="mailto:urcauzz@gmail.com">Email Cauz</a></footer>
+</div>
+</body>
+</html>

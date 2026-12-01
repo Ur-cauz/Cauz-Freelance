@@ -6,13 +6,13 @@
   <meta name="color-scheme" content="dark light">
   <meta name="referrer" content="no-referrer">
   <title>C-LAB: a self-hosted homelab with live status</title>
-  <meta name="description" content="C-LAB is a self-hosted homelab run by Ayaan: media streaming, cloud storage, DNS filtering and game servers on hardware at home. Watch it live, and ask about hosting your own service.">
+  <meta name="description" content="C-LAB is my home lab. See its control panel, phone display, storage setup and published status.">
   <link rel="canonical" href="https://cauz.is-a.dev/lab">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="C-LAB">
   <meta property="og:title" content="C-LAB: a self-hosted homelab with live status">
-  <meta property="og:description" content="Media, cloud storage, DNS and game servers running 24/7 from a home lab. Live, read-only status, and hosting for your own projects.">
+  <meta property="og:description" content="A home lab with a custom control panel and phone display. See the build walkthrough and published status.">
   <meta property="og:url" content="https://cauz.is-a.dev/lab">
   <meta property="og:image" content="https://cauz.is-a.dev/lab/og.png">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="C-LAB: homelab, infra, automation, apps">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="C-LAB: a self-hosted homelab with live status">
-  <meta name="twitter:description" content="Media, cloud storage, DNS and game servers running 24/7 from a home lab. Host your own service with us.">
+  <meta name="twitter:description" content="See the C-LAB build walkthrough, interfaces and published status.">
   <meta name="twitter:image" content="https://cauz.is-a.dev/lab/og.png">
   <meta name="theme-color" content="#05070c" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#e8ecf6" media="(prefers-color-scheme: light)">
@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/panel.css">
   <link rel="stylesheet" href="/lab/lab.css">
   <link rel="stylesheet" href="/lab/hosting.css">
+  <link rel="stylesheet" href="/showcase.css">
   <script src="/lab/app.js" defer></script>
 </head>
 <body>
@@ -40,13 +41,13 @@
     <header class="topbar">
       <button class="icon-btn only-mobile" type="button" id="nav-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button>
       <a class="brand" href="#top" aria-label="C-LAB, back to top">
-        <svg class="brand-clab" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path class="c" d="M80 24 L232 24 L200 56 L93.25 56 L56 93.25 L56 162.75 L93.25 200 L184 200 L152 232 L80 232 L24 176 L24 80 Z"/><path class="l" d="M72 104 L104 72 L104 152 L232 152 L200 184 L99.88 184 L72 156.12 Z"/></svg>
+        <svg class="brand-clab" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path class="c" d="M205.287 58.41 A104 104 0 1 0 205.287 197.59 A18 18 0 0 0 178.534 173.501 A68 68 0 1 1 178.534 82.499 A18 18 0 0 0 205.287 58.41 Z"/><path class="l" d="M116 78 Q130 78 130 92 V138 H160 Q174 138 174 152 Q174 166 160 166 H116 Q102 166 102 152 V92 Q102 78 116 78 Z M234 128 A14 14 0 1 1 206 128 A14 14 0 1 1 234 128 Z"/></svg>
         <span class="brand-text"><span class="brand-name">C-LAB</span></span>
       </a>
       <div class="topbar-spacer"></div>
       <div class="topbar-actions">
                 <button class="icon-btn" type="button" id="theme-btn" aria-label="Switch colour theme" title="Switch colour theme"><span data-icon="sun"></span></button>
-        <a class="btn btn-primary" href="/?topic=hosting&amp;source=lab#contact">Host with us</a>
+        <a class="btn btn-primary" href="/?topic=hosting&amp;source=lab#contact">Hosting</a>
       </div>
     </header>
 
@@ -68,10 +69,11 @@
           <div class="nav-group">
             <div class="nav-group-label">The lab</div>
             <a class="nav-link" href="#specs" data-spy="specs"><span data-icon="layers"></span><span>Hardware</span></a>
-            <a class="nav-link" href="#services" data-spy="services"><span data-icon="code"></span><span>Host with us</span></a>
+            <a class="nav-link" href="#services" data-spy="services"><span data-icon="code"></span><span>Ask about hosting</span></a>
           </div>
           <div class="nav-group">
             <div class="nav-group-label">More</div>
+            <a class="nav-link" href="/lab/build"><span data-icon="code"></span><span>How I built C-LAB</span></a>
             <a class="nav-link" href="/"><span data-icon="external"></span><span>Portfolio</span></a>
           </div>
         </nav>
@@ -82,47 +84,30 @@
       </aside>
       <main class="main content enter" id="view" tabindex="-1">
       <div id="top">
-        <div class="hero-banner">
-          <img src="/lab/clab-banner.svg" width="1500" height="500" alt="C-LAB: homelab, infra, automation, apps" fetchpriority="high">
-        </div>
-
+        <div class="showcase-hero">
         <header class="page-head">
           <div class="head-main">
             <span class="greet" id="greet"><span class="badge" id="pulse" data-tone="off"><span class="led" id="pulse-led" data-tone="off"></span><span id="pulse-text">Checking</span></span><span class="muted num" id="uptime-text"></span></span>
-            <h1 class="page-title lab-title">C-LAB</h1>
-            <p class="page-sub lab-lede">A self-hosted homelab run by Ayaan. Movies, files, passwords, DNS and game servers run on hardware at home, around the clock. This page is a live, read-only window into it.</p>
+            <h1 class="page-title lab-title">Inside my<br>home lab.</h1>
+            <p class="page-sub lab-lede">I’m Cauz. C-LAB is the home server setup I built for media, files, DNS and game servers. This page shows the work behind it and a read-only status snapshot.</p>
           </div>
           <div class="page-actions">
             <span class="updated" id="updated"></span>
-            <a class="btn btn-primary" href="/?topic=hosting&amp;source=lab#contact">Host your service</a>
+            <a class="btn btn-primary" href="/lab/build">See the build</a>
             <a class="btn" href="#runs">See what runs here</a>
           </div>
         </header>
 
-      <section class="hosting" id="services" aria-labelledby="hosting-title">
-        <div class="hosting-hero">
-          <p class="hosting-kicker">C-LAB / Independent hosting</p>
-          <h2 id="hosting-title">Small projects.<br>Proper attention.</h2>
-          <p class="hosting-intro">A home for your community, your bot, or the thing you finally shipped. Personally managed hosting from my home lab, with a direct line to the person running it.</p>
-          <div class="hosting-actions"><a class="hosting-primary" href="/?topic=hosting&amp;source=lab#contact">Tell me what you’re building ↗</a><a href="#status">Explore the live lab ↓</a></div>
-          <p class="hosting-note">Small-scale hosting · Enquiries open · Availability confirmed per project</p>
-        </div>
-        <div class="hosting-heading"><p class="hosting-kicker">01 / Find your fit</p><h2>Bring the idea.<br>I’ll help with the server.</h2><p>Choose a starting point. We’ll agree on resources, setup, support and a monthly quote before anything goes live.</p></div>
-        <div class="hosting-grid">
-          <article><span>01 / PLAY</span><h3>Your world. Your people.</h3><p>Minecraft hosting for a small group or community. Get help with the initial setup, whitelist and your preferred mods.</p><ul><li>Private community servers</li><li>Modpack compatibility reviewed first</li><li>Backup and resource plan agreed upfront</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Ask about game hosting ↗</a></article>
-          <article><span>02 / AUTOMATE</span><h3>Give your bot a home.</h3><p>A place for Discord bots, scheduled jobs and lightweight automations that shouldn’t depend on your laptop staying open.</p><ul><li>Node.js and Python projects</li><li>Help with deployment and configuration</li><li>Resource limits suited to your workload</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Ask about bot hosting ↗</a></article>
-          <article><span>03 / PUBLISH</span><h3>Make your little corner.</h3><p>Hosting for portfolios, landing pages and small websites, with help getting your project onto its own domain.</p><ul><li>Static sites and lightweight web apps</li><li>Domain and HTTPS setup scoped together</li><li>Updates and maintenance by agreement</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Ask about website hosting ↗</a></article>
-          <article><span>04 / BUILD</span><h3>Something worth showing.</h3><p>A staging environment for your next app, a client demo or a private dashboard. Share progress before the big launch.</p><ul><li>Small APIs and containerized apps</li><li>Access requirements reviewed together</li><li>Short-term projects welcome</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Ask about app hosting ↗</a></article>
-          <article><span>05 / EXPERIMENT</span><h3>A little extra compute.</h3><p>Lightweight Docker builds and development jobs, considered individually according to capacity and isolation needs.</p><ul><li>Reviewed projects only</li><li>Scheduled jobs with agreed limits</li><li>Availability on request</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Discuss a build workload ↗</a></article>
-          <aside><p class="hosting-kicker">Built for a good fit</p><h3>Small on purpose.</h3><p>This is an independently operated home lab. It suits hobby projects, small communities and experiments with flexible uptime needs.</p><p>Tell me your stack, expected usage and budget. I’ll confirm whether the lab can support it.</p><a href="/?topic=hosting&amp;source=lab#contact">Let’s find out ↗</a></aside>
-        </div>
-        <div class="hosting-process"><div><span>01 / Tell me</span><h3>Share the project.</h3><p>What it runs, who uses it, and what you need help with.</p></div><div><span>02 / Scope it</span><h3>Agree on the details.</h3><p>Capacity, pricing, backups and support are confirmed before you commit.</p></div><div><span>03 / Settle in</span><h3>Launch together.</h3><p>We check the deployment and agree how updates and support will work.</p></div></div>
-        <details class="hosting-faq"><summary>What should I know before enquiring?</summary><p>The lab runs on a residential connection and a single workstation. Maintenance, power or connectivity interruptions can happen; there is no enterprise uptime guarantee. Backup retention, recovery arrangements and support hours are agreed for each project. You can request a copy of your project data when leaving.</p></details>
-        <div class="hosting-heading"><p class="hosting-kicker">02 / Behind the scenes</p><h2>The lab, in the open.</h2><p>Explore the existing read-only dashboard below. It shows published lab snapshots; it is not a customer uptime guarantee.</p></div>
+      <section class="build-preview" aria-labelledby="build-preview-title">
+        <div class="preview-bar"><span id="build-preview-title">C-LAB / Control panel</span><span>Interface preview</span></div>
+        <a class="proof-image" href="/lab/build" aria-label="Open the C-LAB build walkthrough"><img src="/lab/images/control-panel.png" width="1512" height="1150" alt="C-LAB control panel interface preview with sample data" fetchpriority="high"></a>
+        <div class="proof-caption"><span>Interface preview · sample data</span><a href="/lab/build">How I built C-LAB →</a></div>
       </section>
+      </div>
+      <div class="section-head"><h2 class="section-title lg">Published status</h2><p class="muted">The numbers below come from the lab’s public snapshot. Check the update time before treating them as current.</p></div>
 
         <section class="panel" aria-labelledby="gauges-title">
-          <div class="panel-head"><h2 class="panel-title" id="gauges-title">Host telemetry</h2><span class="muted small">Live, setpoints W / C</span></div>
+          <div class="panel-head"><h2 class="panel-title" id="gauges-title">Host telemetry</h2><span class="muted small">Published readings · warning / critical thresholds</span></div>
           <div class="panel-body">
             <div class="gauges" id="gauges">
               <figure class="gauge" data-key="cpu"><div class="gauge-dial"></div><figcaption><span class="gauge-name">CPU</span><span class="gauge-cap">&nbsp;</span><span class="gauge-sp"></span></figcaption></figure>
@@ -144,7 +129,7 @@
         </section>
 
         <section class="section" id="runs" aria-labelledby="runs-title">
-          <div class="section-head"><h2 class="section-title lg" id="runs-title">What runs here</h2><span class="muted small">Every service below is running on the lab right now</span></div>
+          <div class="section-head"><h2 class="section-title lg" id="runs-title">What runs here</h2><span class="muted small">Services included in the published snapshot</span></div>
           <div class="svc-grid" id="svc-grid">
             <article class="panel svc" data-group="media"><div class="panel-head"><h3 class="panel-title">Media streaming</h3><span class="badge" data-tone="off"><span class="led" data-tone="off"></span><span class="svc-state">–</span></span></div><div class="panel-body"><p>Private movie and TV streaming with request, library and subtitle tools.</p><ul class="chips"></ul></div></article>
             <article class="panel svc" data-group="cloud"><div class="panel-head"><h3 class="panel-title">Cloud storage and passwords</h3><span class="badge" data-tone="off"><span class="led" data-tone="off"></span><span class="svc-state">–</span></span></div><div class="panel-body"><p>Self-hosted file sync and a password vault, backed by databases that stay private.</p><ul class="chips"></ul></div></article>
@@ -158,7 +143,7 @@
 
         <section class="section grid-2" id="specs" aria-labelledby="specs-title">
           <div class="panel">
-            <div class="panel-head"><h2 class="panel-title" id="specs-title">Hardware</h2><span class="muted small">One machine, always on</span></div>
+            <div class="panel-head"><h2 class="panel-title" id="specs-title">Hardware</h2><span class="muted small">Single workstation</span></div>
             <div class="panel-body">
               <dl class="kv">
                 <div><dt>Processor</dt><dd>AMD Ryzen 5 5600G, 6 cores / 12 threads</dd></div>
@@ -173,15 +158,37 @@
             <div class="panel-head"><h2 class="panel-title" id="built-title">How it is built</h2></div>
             <div class="panel-body">
               <dl class="kv">
-                <div><dt>Containerised</dt><dd>Every service runs in its own Docker container, so one failure stays contained and updates are routine.</dd></div>
-                <div><dt>Backed up daily</dt><dd>Automatic backups run every night and a restore test proves they work.</dd></div>
+                <div><dt>Containerised</dt><dd>Docker Compose defines the container services. Shared storage, networking and the host remain common dependencies.</dd></div>
+                <div><dt>Backed up daily</dt><dd>Scheduled backups run daily. Archive checks and restore checks are separate; a successful backup alone does not establish recovery.</dd></div>
                 <div><dt>Encrypted offsite copy</dt><dd>Backups are copied to two encrypted USB drives, and one of them is the offsite copy, kept apart from the server.</dd></div>
-                <div><dt>Watched 24/7</dt><dd>Metrics and alerts notify the owner as soon as something looks wrong.</dd></div>
+                <div><dt>Monitoring</dt><dd>Metrics and alerts help me investigate service failures and resource pressure.</dd></div>
                 <div><dt>Private by design</dt><dd>Admin tools are not on the public internet, and this page shows names and numbers only.</dd></div>
               </dl>
             </div>
           </div>
         </section>
+
+              <section class="hosting" id="services" aria-labelledby="hosting-title">
+        <div class="hosting-hero">
+          <p class="hosting-kicker">C-LAB / Independent hosting</p>
+          <h2 id="hosting-title">Hosting for small projects</h2>
+          <p class="hosting-intro">I can host selected websites, bots and game servers on C-LAB. Tell me what the project needs; I’ll check capacity and agree on setup and support with you.</p>
+          <div class="hosting-actions"><a class="hosting-primary" href="/?topic=hosting&amp;source=lab#contact">Ask about hosting ↗</a><a href="#status">View published status ↑</a></div>
+          <p class="hosting-note">Small-scale hosting · Enquiries open · Availability confirmed per project</p>
+        </div>
+        <div class="hosting-heading"><p class="hosting-kicker">Hosting options</p><h2>What I can host</h2><p>Choose a starting point. We’ll agree on resources, setup, support and a monthly quote before anything goes live.</p></div>
+        <div class="hosting-grid">
+          <article><span>01 / PLAY</span><h3>Minecraft servers</h3><p>Minecraft hosting for a small group or community. Get help with the initial setup, whitelist and your preferred mods.</p><ul><li>Private community servers</li><li>Modpack compatibility reviewed first</li><li>Backup and resource plan agreed upfront</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Ask about game hosting ↗</a></article>
+          <article><span>02 / AUTOMATE</span><h3>Bots and scheduled jobs</h3><p>A place for Discord bots, scheduled jobs and lightweight automations that shouldn’t depend on your laptop staying open.</p><ul><li>Node.js and Python projects</li><li>Help with deployment and configuration</li><li>Resource limits suited to your workload</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Ask about bot hosting ↗</a></article>
+          <article><span>03 / PUBLISH</span><h3>Websites</h3><p>Hosting for portfolios, landing pages and small websites, with help getting your project onto its own domain.</p><ul><li>Static sites and lightweight web apps</li><li>Domain and HTTPS setup scoped together</li><li>Updates and maintenance by agreement</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Ask about website hosting ↗</a></article>
+          <article><span>04 / BUILD</span><h3>Apps and staging</h3><p>A staging environment for an app, a client demo or a private dashboard.</p><ul><li>Small APIs and containerized apps</li><li>Access requirements reviewed together</li><li>Short-term projects welcome</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Ask about app hosting ↗</a></article>
+          <article><span>05 / EXPERIMENT</span><h3>Development jobs</h3><p>Lightweight Docker builds and development jobs, considered individually according to capacity and isolation needs.</p><ul><li>Reviewed projects only</li><li>Scheduled jobs with agreed limits</li><li>Availability on request</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Discuss a build workload ↗</a></article>
+          <aside><p class="hosting-kicker">Capacity and limits</p><h3>A home lab, run by one person</h3><p>This is an independently operated home lab. It suits hobby projects, small communities and experiments with flexible uptime needs.</p><p>Tell me your stack, expected usage and budget. I’ll confirm whether the lab can support it.</p><a href="/?topic=hosting&amp;source=lab#contact">Discuss your requirements ↗</a></aside>
+        </div>
+        <div class="hosting-process"><div><span>01 / Tell me</span><h3>Share the project.</h3><p>What it runs, who uses it, and what you need help with.</p></div><div><span>02 / Scope it</span><h3>Agree on the details.</h3><p>Capacity, pricing, backups and support are confirmed before you commit.</p></div><div><span>03 / Deploy</span><h3>Check the deployment.</h3><p>We check the deployment and agree how updates and support will work.</p></div></div>
+        <details class="hosting-faq"><summary>What should I know before enquiring?</summary><p>The lab runs on a residential connection and a single workstation. Maintenance, power or connectivity interruptions can happen; there is no enterprise uptime guarantee. Backup retention, recovery arrangements and support hours are agreed for each project. You can request a copy of your project data when leaving.</p></details>
+
+      </section>
 
         <section class="section" id="host" aria-labelledby="host-title">
           <div class="panel cta-panel">
@@ -189,7 +196,7 @@
             <div class="panel-body cta-grid">
               <div>
                 <h2 class="cta-title">Host your service on C-LAB</h2>
-                <p class="cta-lede">Have a project that needs a home? Ayaan can run it alongside the lab, with backups and monitoring included. Tell him what you have and what you need, and he will say whether it fits.</p>
+                <p class="cta-lede">Send me your stack, expected usage and budget. I’ll confirm capacity and discuss backups, maintenance and support before agreeing to host it.</p>
                 <div class="cta-actions">
                   <a class="btn btn-primary btn-lg" href="/?topic=hosting&amp;source=lab#contact">Ask about hosting</a>
                   <a class="btn btn-lg" href="mailto:urcauzz@gmail.com?subject=Hosting%20on%20C-LAB">Email instead</a>
@@ -216,6 +223,6 @@
       </main>
     </div>
   </div>
-  <noscript><p class="muted lab-noscript">Live numbers need JavaScript. The lab is still running.</p></noscript>
+  <noscript><p class="muted lab-noscript">Status readings need JavaScript. The build walkthrough is available without it.</p></noscript>
 </body>
 </html>

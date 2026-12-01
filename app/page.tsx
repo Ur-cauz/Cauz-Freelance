@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Image from "next/image";
 import { ClabMark } from "@/components/clab-mark";
 import { ContactForm } from "@/components/contact-form";
 import { Icon } from "@/components/icon";
@@ -22,7 +22,8 @@ const NAV: NavGroup[] = [
   {
     label: "More",
     items: [
-      { href: "/lab", label: "C-LAB live view", icon: "network" },
+      { href: "/lab", label: "C-LAB status", icon: "network" },
+      { href: "/lab/build", label: "How I built C-LAB", icon: "code" },
       { href: "#contact", label: "Contact", icon: "upload", spy: "contact" }
     ]
   }
@@ -170,6 +171,7 @@ export default async function HomePage() {
         <main id="main" className="main content enter" tabIndex={-1}>
         <div id="top">
           {/* Hero */}
+          <div className="showcase-hero">
           <header className="page-head">
             <div className="head-main">
               <span className="greet greet-sun">
@@ -179,75 +181,28 @@ export default async function HomePage() {
               <h1 className="page-title hero-title">{site.headline}</h1>
               <p className="page-sub hero-sub">{site.intro}</p>
               <div className="hero-actions">
-                <a href="#contact" className="btn btn-primary btn-lg">
-                  Start a project
+                <a href="/lab/build" className="btn btn-primary btn-lg">
+                  See how I built C-LAB
                 </a>
                 <a href="#work" className="btn btn-lg">
-                  See selected work
+                  Other projects
                 </a>
               </div>
             </div>
           </header>
 
-          <div className="hero-grid">
-            <aside className="panel" aria-labelledby="now-title">
-              <div className="panel-head">
-                <h2 id="now-title" className="panel-title">
-                  Right now
-                </h2>
-                {live ? (
-                  <a href="/lab" className="live-chip" aria-label={`Live: ${live.up} of ${live.total} containers up. Open the lab live view.`}>
-                    <span className="led" data-tone={live.up === live.total ? "ok" : "warn"} aria-hidden="true" />
-                    Live: <span className="num">{live.up}/{live.total}</span> containers up
-                  </a>
-                ) : (
-                  <span className="badge">
-                    <span className="led" data-tone="ok" aria-hidden="true" />
-                    Building
-                  </span>
-                )}
-              </div>
-              <div className="panel-body">
-                <p className="about-text" style={{ fontSize: 15 }}>
-                  {site.now}
-                </p>
-                <ul className="chips" aria-label="What I work with" style={{ marginTop: 14 }}>
-                  {site.services.map((s) => (
-                    <li key={s.title} className="badge">
-                      {s.title}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
-
-            <section className="panel lab-teaser" aria-labelledby="lab">
-              <div className="panel-head">
-                <h2 id="lab" className="panel-title">
-                  C-LAB
-                </h2>
-                <span className="badge">Live view</span>
-              </div>
-              <div className="panel-body">
-                <p className="about-text" style={{ fontSize: 15 }}>
-                  I run my own homelab, C-LAB, and you can watch it live: media streaming, cloud storage, DNS filtering and game servers on hardware at home.
-                </p>
-                <div className="teaser-actions">
-                  <a href="/lab" className="btn btn-primary">
-                    Open C-LAB live view
-                  </a>
-                  <Link href="/?topic=hosting&source=lab#contact" className="btn">
-                    Ask about hosting
-                  </Link>
-                </div>
-              </div>
-            </section>
+          <section className="build-preview" aria-labelledby="preview-title">
+            <div className="preview-bar"><span>C-LAB / Control panel</span><span>Interface preview</span></div>
+            <a className="proof-image" href="/lab/build#control-panel" aria-label="See the control panel walkthrough"><Image unoptimized src="/lab/images/control-panel.png" width="1512" height="1150" alt="C-LAB control panel showing attention, active work and resource usage with sample data" fetchPriority="high" /></a>
+            <div className="proof-caption"><h2 id="preview-title">Alerts, activity and service controls.</h2><p>Sample data · <a href="/lab/build">See the walkthrough →</a></p></div>
+          </section>
           </div>
+          <section className="proof-phone phone-feature" aria-labelledby="phone-feature-title"><div><p className="proof-label">The second screen</p><h2 id="phone-feature-title">The phone<br />status display.</h2><p>Transfers, playback, alerts and backups, visible at a glance. Tap for details or swipe over to a clock and calendar.</p><a href="/lab/build#phone">See the phone display →</a></div><a href="/lab/build#phone" aria-label="Read about the phone display"><Image unoptimized src="/lab/images/phone-status.png" width="940" height="423" alt="Landscape phone status display with sample transfer and playback activity" loading="lazy" /><span className="image-note">Phone interface · sample data</span></a></section>
 
           {/* Work */}
           <section className="section" aria-labelledby="work">
             <SectionHead id="work" title="Selected work">
-              Real projects from my GitHub, plus what I am building now.
+              Apps, bots and hardware projects. Source or live links are included where available.
             </SectionHead>
             <ol className="proj-grid">
               {projects.map((project) => (
@@ -326,7 +281,7 @@ export default async function HomePage() {
               <div>
                 <p className="eng-label">Contact</p>
                 <h2 id="contact" className="contact-title">
-                  Got something brewing? Let’s make it really good.
+                  Tell me about your project.
                 </h2>
                 <p className="contact-lede">Tell me what you’re building. I’ll reply by email, and we can set up a short call if that helps.</p>
               </div>
