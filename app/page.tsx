@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { siteIdentity } from "@/lib/seo";
 import { ClabMark } from "@/components/clab-mark";
 import { ContactForm } from "@/components/contact-form";
 import { Icon } from "@/components/icon";
@@ -127,6 +128,7 @@ export default async function HomePage() {
 
   return (
     <div className="shell">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteIdentity()).replace(/</g, "\\u003c") }} />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -137,7 +139,7 @@ export default async function HomePage() {
           <ClabMark />
           <span className="brand-text">
             <span className="brand-name">{site.name}</span>
-            <span className="brand-sub">Developer</span>
+            <span className="brand-sub">Cauzlab</span>
           </span>
         </a>
         <div className="topbar-spacer" />

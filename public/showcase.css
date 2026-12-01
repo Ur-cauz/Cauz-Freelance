@@ -116,3 +116,9 @@ html body .showcase-hero .proof-caption:has(>span) { display:flex; gap:12px; }
 @media(max-width:650px){html body .topbar .brand-clab{width:32px;height:32px}html body .topbar{gap:8px}html body .topbar-actions .btn{margin-left:0}html body .brand{gap:8px}}
 
 @media(max-width:360px){html body .topbar .brand-text{display:none}}
+
+.seo-breadcrumbs { margin-top:24px; font-size:14px; }
+.seo-breadcrumbs ol { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0; }
+.seo-breadcrumbs li+li::before { content:"/"; margin-right:8px; color:var(--text-3); }
+.seo-breadcrumbs a { display:inline-flex; align-items:center; min-height:44px; color:var(--link); text-underline-offset:4px; }
+.build-article>.seo-breadcrumbs { margin:0 0 24px; }

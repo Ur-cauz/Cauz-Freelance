@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>How I built C-LAB — Cauz</title>
-  <meta name="description" content="A walkthrough of C-LAB: the custom control panel, always-on phone display, storage flow and backup decisions. Interface screenshots use sample data.">
-  <link rel="canonical" href="https://cauz.is-a.dev/lab/build">
+  <title>How Cauz Built C-LAB | Cauzlab</title>
+  <meta name="description" content="How Cauz built C-LAB’s control panel, always-on phone display, storage flow and recovery tools. A walkthrough with interface screenshots and build decisions.">
+  <link rel="canonical" href="https://www.cauzlab.in/lab/build">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="How I built C-LAB — Cauz">
-  <meta property="og:description" content="The interfaces and decisions behind my home lab, with screenshots of the control panel and phone display.">
-  <meta property="og:url" content="https://cauz.is-a.dev/lab/build">
-  <meta property="og:image" content="https://cauz.is-a.dev/lab/images/control-panel.png">
+  <meta property="og:title" content="How Cauz Built C-LAB | Cauzlab">
+  <meta property="og:description" content="How Cauz built C-LAB’s control panel, always-on phone display, storage flow and recovery tools. A walkthrough with interface screenshots and build decisions.">
+  <meta property="og:url" content="https://www.cauzlab.in/lab/build">
+  <meta property="og:image" content="https://www.cauzlab.in/lab/images/control-panel.png">
   <meta property="og:image:alt" content="C-LAB control panel interface preview using sample data">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/lab/favicon.svg">
@@ -19,15 +19,21 @@
   <link rel="stylesheet" href="/panel.css">
   <link rel="stylesheet" href="/showcase.css">
   <script src="/lab/build.js" defer></script>
+  <meta name="twitter:title" content="How Cauz Built C-LAB | Cauzlab">
+  <meta name="twitter:description" content="How Cauz built C-LAB’s control panel, always-on phone display, storage flow and recovery tools. A walkthrough with interface screenshots and build decisions.">
+  <meta property="og:site_name" content="Cauzlab">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="twitter:image" content="https://www.cauzlab.in/lab/images/control-panel.png">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="build-shell">
   <header class="build-nav"><a class="build-brand" href="/">CAUZ / C-LAB</a><nav aria-label="Main navigation"><a href="/lab">Public status</a><a href="/#work">Other projects</a><button class="btn" type="button" id="build-theme" hidden>Change theme</button></nav></header>
   <main id="main" class="build-article" tabindex="-1">
+<nav class="seo-breadcrumbs" aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList"><ol><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/"><span itemprop="name">Cauzlab</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/lab"><span itemprop="name">C-LAB</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/lab/build" aria-current="page"><span itemprop="name">Build walkthrough</span></a><meta itemprop="position" content="3"></li></ol></nav>
     <p class="proof-label">Build walkthrough · December 2026</p>
     <h1>How I built C-LAB.</h1>
-    <p class="build-intro">C-LAB is my home lab. I use it for media, files, DNS and game servers. I built the control panel and phone display to see what needs attention, follow transfers and manage the services in one place.</p>
+    <p class="build-intro">I’m Cauz, and C-LAB is the home lab I share here on Cauzlab. I use it for media, files, DNS and game servers. I built the control panel and phone display to see what needs attention, follow transfers and manage the services in one place.</p>
     <p class="muted">I use existing software for the services themselves. My work is in connecting them, writing the interfaces and automation, and maintaining the setup.</p>
     <nav class="build-index" aria-label="Walkthrough sections"><a href="#control-panel">Control panel</a><a href="#phone">Phone display</a><a href="#storage">Storage</a><a href="#recovery">Recovery</a><a href="#public-view">Public view</a></nav>
 

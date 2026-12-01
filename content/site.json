@@ -2,7 +2,7 @@
   "name": "Cauz",
   "role": "Developer & Computer Science student · Networking & IoT",
   "headline": "C-LAB: my home server and the tools I built for it.",
-  "intro": "I’m Cauz, a computer science student working on web apps, networking and IoT. C-LAB is my home server setup: media, storage, monitoring and backups, with a control panel and a dedicated phone display.",
+  "intro": "I’m Cauz, a computer science student working on web apps, networking and IoT. Cauzlab is where I share my projects, including C-LAB: my home server, custom control panel and dedicated phone display.",
   "about": "I learn by building and maintaining things I use. C-LAB gives me a place to work on networking, containers, storage and recovery. Alongside the lab, I build web apps, bots and ESP32 projects, and I’m working on Rispense for Android.",
   "now": "Working on C-LAB’s control panel and phone display, alongside Rispense for Android.",
   "email": "urcauzz@gmail.com",
@@ -102,10 +102,10 @@
   ],
   "footerNote": "Built and maintained by Cauz.",
   "seo": {
-    "title": "Cauz — C-LAB, apps and hardware projects",
-    "description": "Inside C-LAB: a home server, custom control panel and always-on phone display. Screenshots, build decisions, public status, and other projects by Cauz.",
-    "url": "https://cauz.is-a.dev",
-    "ogImage": "https://cauz.is-a.dev/og.png",
+    "title": "Cauz | Cauzlab — Apps, Home Lab & IoT Projects",
+    "description": "Cauz’s portfolio on Cauzlab: web apps, bots, ESP32 projects and C-LAB, a home server with a custom control panel and phone display.",
+    "url": "https://www.cauzlab.in",
+    "ogImage": "https://www.cauzlab.in/og.png",
     "ogImageAlt": "C-LAB: homelab, infra, automation, apps. Cauz, developer and computer science student."
   }
 }

@@ -63,6 +63,14 @@ const nextConfig = {
       { source: "/lab/:path*", headers: [...common, { key: "Content-Security-Policy", value: labCsp }] }
     ];
   },
+  async redirects() {
+    return [
+      // Keep incoming links and query strings when moving the old public domain.
+      { source: "/:path*", has: [{ type: "host", value: "cauz\\.is-a\\.dev" }], destination: "https://www.cauzlab.in/:path*", permanent: true },
+      { source: "/lab/index.html", destination: "/lab", permanent: true },
+      { source: "/lab/build.html", destination: "/lab/build", permanent: true }
+    ];
+  },
   async rewrites() {
     return [{ source: "/lab/build", destination: "/lab/build.html" }, { source: "/lab", destination: "/lab/index.html" }];
   }

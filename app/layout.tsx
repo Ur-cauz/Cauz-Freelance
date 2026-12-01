@@ -8,12 +8,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(seo.url),
   title: seo.title,
   description: seo.description,
+  applicationName: "Cauzlab",
+  authors: [{ name: site.name, url: seo.url }],
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   alternates: { canonical: "/" },
   openGraph: {
     title: seo.title,
     description: seo.description,
     url: "/",
-    siteName: site.name,
+    siteName: "Cauzlab",
     type: "website",
     images: [{ url: seo.ogImage, width: 1200, height: 630, alt: seo.ogImageAlt }]
   },
@@ -27,8 +30,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e8ecf6" },
-    { media: "(prefers-color-scheme: dark)", color: "#05070c" }
+    { media: "(prefers-color-scheme: light)", color: "#eff2e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1b1a" }
   ]
 };
 
