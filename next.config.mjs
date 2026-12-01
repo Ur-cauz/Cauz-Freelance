@@ -42,6 +42,19 @@ const labCsp = csp({
   "object-src": ["'none'"]
 });
 
+const clientCsp = csp({
+  "default-src": ["'none'"], "script-src": ["'self'"], "style-src": ["'self'"],
+  "connect-src": ["https://api.github.com", "https://raw.githubusercontent.com"],
+  "frame-ancestors": ["'none'"], "form-action": ["'none'"],
+  "base-uri": ["'none'"], "object-src": ["'none'"]
+});
+const clientHeaders = [
+  { key: "Content-Security-Policy", value: clientCsp },
+  { key: "Referrer-Policy", value: "no-referrer" },
+  { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+  { key: "Cache-Control", value: "no-store" }
+];
+
 const common = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -57,8 +70,10 @@ const nextConfig = {
   poweredByHeader: false,
   async headers() {
     return [
+      { source: "/client-status", headers: [...common, ...clientHeaders] },
+      { source: "/client-status/:path*", headers: [...common, ...clientHeaders] },
       // Everything except /lab and /lab/*.
-      { source: "/((?!lab(?:/|$)).*)", headers: [...common, { key: "Content-Security-Policy", value: siteCsp }] },
+      { source: "/((?!(?:lab|client-status)(?:/|$)).*)", headers: [...common, { key: "Content-Security-Policy", value: siteCsp }] },
       { source: "/lab", headers: [...common, { key: "Content-Security-Policy", value: labCsp }] },
       { source: "/lab/:path*", headers: [...common, { key: "Content-Security-Policy", value: labCsp }] }
     ];
@@ -72,7 +87,7 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    return [{ source: "/lab/build", destination: "/lab/build.html" }, { source: "/lab", destination: "/lab/index.html" }];
+    return [{ source: "/client-status", destination: "/client-status/index.html" }, { source: "/lab/build", destination: "/lab/build.html" }, { source: "/lab", destination: "/lab/index.html" }];
   }
 };
 
