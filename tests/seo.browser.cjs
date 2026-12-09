@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const base=process.env.PREVIEW_URL||'http://127.0.0.1:3211';
 const canonical='https://www.cauzlab.in';
 (async()=>{
- const browser=await chromium.launch();
+ const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}:{});
  const context=await browser.newContext({javaScriptEnabled:false});
  const page=await context.newPage();
  const titles=new Set(),descriptions=new Set();

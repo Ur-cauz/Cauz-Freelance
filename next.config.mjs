@@ -43,7 +43,7 @@ const labCsp = csp({
 });
 
 const clientCsp = csp({
-  "default-src": ["'none'"], "script-src": ["'self'"], "style-src": ["'self'"],
+  "default-src": ["'none'"], "script-src": ["'self'"], "style-src": ["'self'"], "font-src": ["'self'"],
   "connect-src": ["https://api.github.com", "https://raw.githubusercontent.com"],
   "frame-ancestors": ["'none'"], "form-action": ["'none'"],
   "base-uri": ["'none'"], "object-src": ["'none'"]

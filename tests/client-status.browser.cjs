@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 (async()=>{
  const base=process.env.PREVIEW_URL||'http://127.0.0.1:3212';
- const browser=await chromium.launch({headless:true});const context=await browser.newContext();const page=await context.newPage();
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}:{})});const context=await browser.newContext();const page=await context.newPage();
  const key=Buffer.alloc(32,7),id='a'.repeat(32),iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key,iv);
  const data={name:'Fixture client service',at:Date.now()/1000,state:'running',cpu:2,ram:12345678,up:100,down:0,planned:0,restarts:0,peak:12345678,days:[]};
  const encrypted=Buffer.concat([iv,cipher.update(JSON.stringify(data)),cipher.final(),cipher.getAuthTag()]).toString('base64');

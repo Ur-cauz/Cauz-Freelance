@@ -22,19 +22,8 @@ const GROUPS = {
 };
 const GROUP_OF = new Map(Object.entries(GROUPS).flatMap(([g, names]) => names.map((n) => [n, g])));
 
-// Panel icon paths (verbatim from the control panel's ICONS).
-const ICONS = {
-  sun: ["M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0", "M12 2.5v2", "M12 19.5v2", "M5.3 5.3l1.4 1.4", "M17.3 17.3l1.4 1.4", "M2.5 12h2", "M19.5 12h2", "M5.3 18.7l1.4-1.4", "M17.3 6.7l1.4-1.4"],
-  moon: ["M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"],
-  grid: ["M3.5 5.5h7v5h-7z", "M13.5 5.5h7v5h-7z", "M7 10.5v3.5h10v-3.5", "M12 14v4", "M8.5 18h7v2.5h-7z"],
-  bell: ["M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z", "M10 20.5a2 2 0 0 0 4 0"],
-  box: ["M20.5 7.8 12 3 3.5 7.8v8.4L12 21l8.5-4.8z", "M3.5 7.8 12 12.6l8.5-4.8", "M12 12.6V21"],
-  layers: ["M12 3.5 3 8l9 4.5L21 8z", "M3 12.2l9 4.5 9-4.5", "M3 16.2l9 4.5 9-4.5"],
-  code: ["M8 7l-5 5 5 5", "M16 7l5 5-5 5", "M13.5 4.5l-3 15"],
-  menu: ["M4 6.5h16", "M4 12h16", "M4 17.5h16"],
-  x: ["M6 6l12 12", "M18 6 6 18"],
-  external: ["M14 4h6v6", "M20 4l-8.5 8.5", "M18 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5.5"],
-};
+// Phosphor icons (MIT), fill weight, 256 viewBox: the same set as the control panel.
+const ICONS = {"check-circle": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z", "warning": "M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z", "warning-circle": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z", "info": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z", "prohibit": "M200,128a71.69,71.69,0,0,1-15.78,44.91L83.09,71.78A71.95,71.95,0,0,1,200,128ZM56,128a71.95,71.95,0,0,0,116.91,56.22L71.78,83.09A71.69,71.69,0,0,0,56,128Zm180,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-20,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z", "pulse": "M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm-8,96H188.64L159,188a8,8,0,0,1-6.95,4h-.46a8,8,0,0,1-6.89-4.84L103,89.92,79,132a8,8,0,0,1-7,4H48a8,8,0,0,1,0-16H67.36L97.05,68a8,8,0,0,1,14.3.82L153,166.08l24-42.05a8,8,0,0,1,6.95-4h24a8,8,0,0,1,0,16Z"};
 
 const $ = (s, r = document) => r.querySelector(s);
 const feed = { data: null, etag: null, timer: null };
@@ -59,8 +48,8 @@ function s(tag, attrs) {
   return el;
 }
 function icon(name) {
-  const svg = s("svg", { viewBox: "0 0 24 24", class: "i", "aria-hidden": "true", focusable: "false" });
-  for (const d of ICONS[name] || []) svg.append(s("path", { d }));
+  const svg = s("svg", { viewBox: "0 0 256 256", class: "ic", "aria-hidden": "true", focusable: "false" });
+  svg.append(s("path", { d: ICONS[name] || "" }));
   return svg;
 }
 
@@ -71,8 +60,6 @@ function ago(sec) {
   if (sec < 172800) return Math.round(sec / 3600) + " h ago";
   return Math.round(sec / 86400) + " d ago";
 }
-
-function setTone(el, tone) { el.dataset.tone = tone; }
 
 /* ---------- Gauge: same geometry and parts as the control panel (270-degree dial, ticks, W/C setpoints) ---------- */
 function drawGauge(fig, { value, readText, unit, caption, warn, crit, tone: forced }) {
@@ -106,12 +93,14 @@ function drawGauge(fig, { value, readText, unit, caption, warn, crit, tone: forc
       const [x1, y1] = pt(frac(v), r - 6), [x2, y2] = pt(frac(v), r + 11);
       svg.append(s("line", { x1: x1.toFixed(2), y1: y1.toFixed(2), x2: x2.toFixed(2), y2: y2.toFixed(2), class: "g-sp", "data-tone": t }));
     }
-    val = s("path", { d: arc, class: "g-val", pathLength: 100, "stroke-dasharray": "0 100" });
+    val = s("path", { d: arc, class: "g-val", pathLength: 100, "stroke-dasharray": dash });
     svg.append(val);
     const read = h("div", { class: "gauge-read" }, h("span", { class: "val val-lg" }, h("span", { class: "val-n" }), h("span", { class: "val-u" })));
     dial.replaceChildren(svg, read);
-    requestAnimationFrame(() => requestAnimationFrame(() => val.setAttribute("stroke-dasharray", dash)));
+    requestAnimationFrame(() => requestAnimationFrame(() => val.classList.add("on")));
   } else val.setAttribute("stroke-dasharray", dash);
+  // A zero-length dash with round caps still paints dots (two, since the pattern repeats): use butt caps at 0.
+  val.setAttribute("stroke-linecap", isNum(value) && value > 0.4 ? "round" : "butt");
   $(".val-n", dial).textContent = readText;
   $(".val-u", dial).textContent = unit || "";
   $(".gauge-cap", fig).textContent = caption || "";
@@ -122,7 +111,7 @@ function drawGauge(fig, { value, readText, unit, caption, warn, crit, tone: forc
 }
 
 function tile(key, tone, value, unit, sub, meter) {
-  const t = $(`.tile[data-key="${key}"]`);
+  const t = $(`.lg-stat[data-key="${key}"]`);
   if (!t) return;
   if (tone) t.dataset.tone = tone; else delete t.dataset.tone;
   $(".val-n", t).textContent = value;
@@ -132,15 +121,56 @@ function tile(key, tone, value, unit, sub, meter) {
   $(".tile-sub", t).textContent = sub;
   const old = $(".meter", t);
   if (old) old.remove();
-  if (meter) t.append(h("div", { class: "meter", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(meter.pct), "aria-label": meter.label, "data-tone": meter.tone || null }, h("span", {})));
-  const bar = $(".meter span", t);
-  if (bar) { bar.style.width = "0%"; requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = Math.min(100, meter.pct).toFixed(1) + "%"; })); }
+  if (meter) {
+    const bar = h("span");
+    t.append(h("div", { class: "meter", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(meter.pct), "aria-label": meter.label }, bar));
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transform = `scaleX(${(Math.min(100, meter.pct) / 100).toFixed(3)})`; }));
+  }
+}
+
+/* Honest summary of one snapshot: counts what is down, never assumes. */
+function assess(d) {
+  const sum = d.summary || {}, host = d.host || {}, b = d.backup || {};
+  const tot = isNum(sum.containers_total) ? sum.containers_total : (d.containers || []).length;
+  const up = isNum(sum.running) ? sum.running : 0;
+  const down = Math.max(sum.stopped || 0, Math.max(0, tot - up));
+  const sick = sum.unhealthy || 0;
+  const alarms = sum.alarms_active || 0;
+  const online = host.status === "online";
+  const backup = b.status === "success" ? "ok" : b.status === "running" ? "running" : "check";
+  let tone = "ok", head = "", rest = "";
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  if (!online) { tone = "crit"; head = "The lab is offline"; rest = host.status ? `Host reports “${host.status}”.` : "The host did not report a status."; }
+  else if (down > 0) { tone = "warn"; head = `${plural(down, "service")} stopped`; rest = `${up} of ${tot} running.`; }
+  else if (sick > 0) { tone = "warn"; head = `${plural(sick, "service")} unhealthy`; rest = `${up} of ${tot} running.`; }
+  else if (alarms > 0) { tone = "warn"; head = `${plural(alarms, "alert")} active`; rest = `All ${tot} services are running.`; }
+  else if (backup === "check") { tone = "warn"; head = "The last backup needs a look"; rest = `All ${tot} services are running.`; }
+  else { head = `All ${tot} services running`; rest = backup === "running" ? "A backup is in progress." : ""; }
+  return { tone, head, rest, up, tot, down, sick, alarms, online, backup };
+}
+
+const SEV = { ok: ["check-circle", "ok"], warn: ["warning", "warn"], crit: ["warning-circle", "crit"], info: ["info", "info"], off: ["prohibit", "info"] };
+
+/* State badge: icon, label and a faint wash, never colour alone. */
+function paintState(el, tone, text) {
+  const [ic, cls] = SEV[tone] || SEV.off;
+  el.className = `lg-state ${cls}`;
+  el.dataset.tone = tone;
+  el.replaceChildren(icon(ic), h("span", { class: "st-text", text }));
+}
+
+function paintVerdict(a, prefix) {
+  const v = $("#verdict");
+  const em = h("em", { text: a.head });
+  v.replaceChildren(...[prefix ? h("span", { text: prefix }) : null, em, a.rest ? h("span", { text: " · " + a.rest }) : null].filter(Boolean));
+  v.dataset.tone = a.tone;
 }
 
 function render(d) {
   const sum = d.summary || {}, m = d.metrics || {}, host = d.host || {}, b = d.backup || {};
-  const alarms = sum.alarms_active || 0;
-  const allUp = sum.running === sum.containers_total && !sum.unhealthy;
+  const a = assess(d);
+  const alarms = a.alarms;
+  const allUp = a.down === 0 && a.sick === 0;
 
   $("#uptime-text").textContent = host.uptime_human ? `Up ${host.uptime_human}` : "";
   $("#sp-up").textContent = host.uptime_human || "–";
@@ -151,17 +181,15 @@ function render(d) {
   drawGauge(g("cpu"), { value: m.cpu_percent, readText: fmt(m.cpu_percent, 1), unit: "%", caption: `${host.cpu_threads || "–"} threads`, warn: 85, crit: 95 });
   drawGauge(g("mem"), { value: m.mem_percent, readText: fmt(m.mem_percent, 1), unit: "%", caption: isNum(m.mem_used_gib) ? `${fmt(m.mem_used_gib, 1)} / ${fmt(m.mem_total_gib, 1)} GiB` : "", warn: 85, crit: 92 });
   drawGauge(g("disk"), { value: m.disk_percent, readText: fmt(m.disk_percent, 1), unit: "%", caption: isNum(m.disk_used_gib) ? `${fmt(m.disk_used_gib)} / ${fmt(m.disk_total_gib)} GiB used` : "", warn: 85, crit: 95 });
-  const up = sum.running, tot = sum.containers_total;
-  drawGauge(g("ct"), { value: isNum(up) && tot ? (up / tot) * 100 : null, readText: isNum(up) ? String(up) : "–", unit: tot ? `/${tot}` : "", caption: allUp ? "All running" : `${sum.stopped || 0} stopped`, tone: allUp ? "" : "err" });
+  drawGauge(g("ct"), { value: a.tot ? (a.up / a.tot) * 100 : null, readText: String(a.up), unit: a.tot ? `/${a.tot}` : "", caption: allUp ? "All running" : `${a.down + a.sick} not healthy`, tone: allUp ? "" : "err" });
 
-  tile("alerts", alarms ? "err" : "ok", alarms ? String(alarms) : "0", alarms ? "active" : "active", alarms ? "Something needs attention" : allUp ? "All systems normal. Every service is up." : "All systems normal, some services down");
-  const bOk = b.status === "success";
-  tile("backup", bOk ? "ok" : b.status === "running" ? "warn" : "err", bOk ? "OK" : b.status === "running" ? "Running" : "Check", "", isNum(b.last_success_at) ? `Last good backup ${ago(b.last_success_age_seconds)}` : "No good backup on record");
+  tile("alerts", alarms ? "err" : allUp ? "ok" : "warn", String(alarms), "active", alarms ? "Something needs attention" : allUp ? "All systems normal. Every service is up." : `No alerts raised, but ${a.down + a.sick} service${a.down + a.sick === 1 ? " is" : "s are"} not healthy`);
+  tile("backup", a.backup === "ok" ? "ok" : a.backup === "running" ? "warn" : "err", a.backup === "ok" ? "OK" : a.backup === "running" ? "Running" : "Check", "", isNum(b.last_success_at) ? `Last good backup ${ago(b.last_success_age_seconds)}` : "No good backup on record");
 
   const migs = (d.migrations || []).filter((x) => isNum(x.percent));
   if (migs.length) {
-    const done = migs.reduce((a, x) => a + (x.done_gib || 0), 0), total = migs.reduce((a, x) => a + (x.total_gib || 0), 0);
-    const pct = total > 0 ? (done / total) * 100 : migs.reduce((a, x) => a + x.percent, 0) / migs.length;
+    const done = migs.reduce((acc, x) => acc + (x.done_gib || 0), 0), total = migs.reduce((acc, x) => acc + (x.total_gib || 0), 0);
+    const pct = total > 0 ? (done / total) * 100 : migs.reduce((acc, x) => acc + x.percent, 0) / migs.length;
     const active = migs.some((x) => x.active);
     tile("sync", active ? "info" : "ok", pct.toFixed(0), "% synced", active ? "Moving the media library to cloud storage" : "Paused between runs", { pct, label: "Cloud sync progress" });
   } else tile("sync", "ok", "Idle", "", "No transfer in progress");
@@ -172,27 +200,35 @@ function render(d) {
   // Service cards from the container list (generic public names only)
   const by = new Map(Object.keys(GROUPS).concat("platform").map((k) => [k, []]));
   for (const c of d.containers || []) by.get(GROUP_OF.get(c.name) || "platform").push(c);
+  const isUp = (c) => (c.status ?? c.state) === "running" && c.health !== "unhealthy";
   for (const [key, list] of by) {
-    const card = $(`.svc[data-group="${key}"]`);
+    const card = $(`.lg-svc[data-group="${key}"]`);
     if (!card) continue;
-    const upN = list.filter((c) => c.status === "running").length;
-    const tone = !list.length ? "off" : upN === list.length ? "ok" : upN === 0 ? "err" : "warn";
-    const badge = $(".panel-head .badge", card);
-    setTone(badge, tone === "ok" ? "ok" : tone);
-    setTone($(".led", badge), tone);
-    $(".svc-state", badge).textContent = !list.length ? "No data" : upN === list.length ? `${upN}/${list.length} up` : `${upN}/${list.length} up`;
-    $(".chips", card).replaceChildren(...list.map((c) => h("li", {}, h("span", { class: "led", "data-tone": c.status === "running" ? "ok" : "err", "aria-hidden": "true" }), c.name, h("span", { class: "sr-only", text: c.status === "running" ? " (up)" : " (down)" }))));
+    const upN = list.filter(isUp).length;
+    const tone = !list.length ? "off" : upN === list.length ? "ok" : upN === 0 ? "crit" : "warn";
+    paintState($(".lg-state", card), tone, !list.length ? "No data" : `${upN}/${list.length} up`);
+    $(".lg-chips", card).replaceChildren(...list.map((c) => h("li", {}, h("span", { class: "dot", "data-tone": isUp(c) ? "ok" : "err", "aria-hidden": "true" }), c.name, h("span", { class: "sr-only", text: isUp(c) ? " (up)" : " (down)" }))));
   }
+  paintPills(a, host);
+}
+
+/* Summary pills under the headline: real counts only. */
+function paintPills(a, host) {
+  const pills = [];
+  pills.push(h("span", { class: `lg-pill ${a.down + a.sick ? "warn" : "ok"}` }, icon(a.down + a.sick ? "warning" : "check-circle"), `${a.up}/${a.tot} up`));
+  pills.push(h("span", { class: `lg-pill ${a.alarms ? "crit" : "info"}` }, icon(a.alarms ? "warning-circle" : "info"), a.alarms ? `${a.alarms} alert${a.alarms === 1 ? "" : "s"}` : "0 alerts"));
+  pills.push(h("span", { class: `lg-pill ${a.backup === "ok" ? "ok" : "warn"}` }, icon(a.backup === "ok" ? "check-circle" : "warning"), a.backup === "ok" ? "Backup OK" : a.backup === "running" ? "Backup running" : "Backup needs a look"));
+  if (host.uptime_human) pills.push(h("span", { class: "lg-pill info" }, icon("pulse"), `Up ${host.uptime_human}`));
+  $("#pills").replaceChildren(...pills);
 }
 
 function validate(d) {
   return d && typeof d === "object" && d.schema_version === SCHEMA && isNum(d.generated_at) && d.summary && Array.isArray(d.containers);
 }
 
-function setState(state, pulseText, commsText) {
-  const tone = state === "ok" ? "ok" : state === "stale" ? "warn" : state === "err" ? "err" : "off";
-  setTone($("#pulse"), tone); setTone($("#pulse-led"), tone); $("#pulse-text").textContent = pulseText;
-  setTone($("#comms-side-led"), tone); $("#comms-side").dataset.state = state; $("#comms-side-text").textContent = commsText;
+function setState(tone, pulseText, commsText) {
+  paintState($("#pulse"), tone, pulseText);
+  paintState($("#comms-pulse"), tone, commsText);
 }
 
 function banner(text, tone) {
@@ -205,11 +241,22 @@ function tick() {
   const d = feed.data;
   if (!d) return;
   const age = Date.now() / 1000 - d.generated_at;
-  const online = d.host?.status === "online";
+  const a = assess(d);
   $("#updated").textContent = "Updated " + (age < 90 ? "just now" : ago(age));
-  if (age > DEAD_S) { setState("err", "Unknown", "Feed stopped " + ago(age)); banner("The lab has not reported for " + ago(age).replace(" ago", "") + ". What you see is the last known state, not current.", "err"); }
-  else if (age > STALE_S) { setState("stale", online ? "Online" : "Degraded", "Updated " + ago(age)); banner("Data is " + ago(age).replace(" ago", "") + " old. The lab may be briefly offline.", "warn"); }
-  else { setState(online ? "ok" : "stale", online ? "Online" : "Degraded", "Live"); banner(null); }
+  if (age > DEAD_S) {
+    setState("crit", "No report", "Feed stopped " + ago(age));
+    paintVerdict({ tone: "crit", head: "No report from the lab for " + ago(age).replace(" ago", ""), rest: "What you see is the last known state." });
+    banner("The lab has not reported for " + ago(age).replace(" ago", "") + ". What you see is the last known state, not current.", "err");
+  } else if (age > STALE_S) {
+    setState("warn", "Stale", "Updated " + ago(age));
+    paintVerdict(a, `Last report ${ago(age)}: `);
+    banner("Data is " + ago(age).replace(" ago", "") + " old. The lab may be briefly offline.", "warn");
+  } else {
+    const label = a.tone === "ok" ? "Online" : a.tone === "crit" ? "Offline" : "Degraded";
+    setState(a.tone, label, "Live");
+    paintVerdict(a);
+    banner(null);
+  }
 }
 
 async function load() {
@@ -228,52 +275,24 @@ async function load() {
     else throw new Error("feed error " + res.status);
   } catch (e) {
     if (feed.data) { tick(); banner("Could not refresh just now (" + (e.message || "network") + "). Showing the last data received.", "warn"); }
-    else { setState("err", "Unavailable", "Offline"); banner("Could not load live data (" + (e.message || "network") + "). Retrying.", "err"); }
+    else {
+      setState("info", "Unavailable", "Offline");
+      paintVerdict({ tone: "info", head: "Status unavailable right now", rest: "The published snapshot could not be loaded." });
+      banner("Could not load live data (" + (e.message || "network") + "). Retrying.", "err");
+    }
   }
   feed.timer = setTimeout(load, POLL_MS);
 }
 
-function currentTheme() {
-  return document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-}
-function paintThemeIcon() {
-  const btn = $("#theme-btn");
-  const light = currentTheme() === "light";
-  btn.replaceChildren(icon(light ? "moon" : "sun"));
-  btn.setAttribute("aria-label", light ? "Switch to night mode" : "Switch to day mode");
-}
-function initTheme() {
-  let t = null;
-  try { t = localStorage.getItem("lab-theme"); } catch (e) { /* storage blocked */ }
-  if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-  paintThemeIcon();
-  $("#theme-btn").addEventListener("click", () => {
-    const next = currentTheme() === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("lab-theme", next); } catch (e) { /* ignore */ }
-    paintThemeIcon();
-  });
-}
-
-function fillIcons() {
-  for (const el of document.querySelectorAll("[data-icon]")) if (!el.firstChild) el.append(icon(el.dataset.icon));
-}
-
-// Mobile nav drawer (same behaviour as the control panel) and a simple scroll-spy for the sidebar.
+// Tab and tab-bar current-section marking (scroll spy). Reduced motion is handled in CSS.
 function initNav() {
-  const shell = $(".shell"), toggle = $("#nav-toggle"), back = $("#nav-backdrop");
-  const set = (open) => {
-    shell.classList.toggle("nav-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    back.hidden = !open;
-  };
-  toggle.addEventListener("click", () => set(!shell.classList.contains("nav-open")));
-  $("#nav-close").addEventListener("click", () => set(false));
-  back.addEventListener("click", () => set(false));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
-  for (const a of document.querySelectorAll(".sidebar .nav-link")) a.addEventListener("click", () => set(false));
-  const links = new Map([...document.querySelectorAll("[data-spy]")].map((a) => [a.dataset.spy, a]));
-  const mark = (id) => { for (const [k, a] of links) { if (k === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); } };
+  const links = new Map();
+  for (const a of document.querySelectorAll("[data-spy]")) {
+    const list = links.get(a.dataset.spy) || [];
+    list.push(a);
+    links.set(a.dataset.spy, list);
+  }
+  const mark = (id) => { for (const [k, list] of links) for (const a of list) { if (k === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); } };
   mark("top");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
@@ -284,9 +303,7 @@ function initNav() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  fillIcons();
   initNav();
-  initTheme();
   load();
   setInterval(tick, 15000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });

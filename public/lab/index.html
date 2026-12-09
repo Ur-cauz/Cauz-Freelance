@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
   <title>Cauzlab (C-LAB) — Cauz’s Home Lab & Live Status</title>
   <meta name="description" content="Explore C-LAB, the home lab built by Cauz: a custom control panel, phone display, media storage, backups and published service status.">
@@ -14,216 +14,182 @@
   <meta property="og:title" content="Cauzlab (C-LAB) — Cauz’s Home Lab & Live Status">
   <meta property="og:description" content="Explore C-LAB, the home lab built by Cauz: a custom control panel, phone display, media storage, backups and published service status.">
   <meta property="og:url" content="https://www.cauzlab.in/lab">
-  <meta property="og:image" content="https://www.cauzlab.in/social/lab-mint-coral-v1.png">
+  <meta property="og:image" content="https://www.cauzlab.in/social/lab-lagoon-v1.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Inside C-LAB. A custom control panel and a lab run at home. Preview uses demo data.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cauzlab (C-LAB) — Cauz’s Home Lab & Live Status">
   <meta name="twitter:description" content="Explore C-LAB, the home lab built by Cauz: a custom control panel, phone display, media storage, backups and published service status.">
-  <meta name="twitter:image" content="https://www.cauzlab.in/social/lab-mint-coral-v1.png">
-  <meta name="theme-color" content="#0e1b1a" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#eff2e9" media="(prefers-color-scheme: light)">
+  <meta name="twitter:image" content="https://www.cauzlab.in/social/lab-lagoon-v1.png">
+  <meta name="theme-color" content="#0e0f11">
   <link rel="icon" type="image/svg+xml" href="/lab/favicon.svg">
   <link rel="icon" href="/lab/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/lab/apple-touch-icon.png">
-  <link rel="stylesheet" href="/tokens.css">
-  <link rel="stylesheet" href="/panel.css">
-  <link rel="stylesheet" href="/lab/lab.css">
-  <link rel="stylesheet" href="/lab/hosting.css">
-  <link rel="stylesheet" href="/showcase.css">
+    <link rel="stylesheet" href="/lagoon.css">
   <script src="/lab/app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#view">Skip to content</a>
-  <div class="shell">
-    <div class="nav-backdrop" id="nav-backdrop" hidden></div>
-    <header class="topbar">
-      <button class="icon-btn only-mobile" type="button" id="nav-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button>
-      <a class="brand" href="#top" aria-label="C-LAB, back to top">
-        <svg class="brand-clab" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path class="c" d="M205.287 58.41 A104 104 0 1 0 205.287 197.59 A18 18 0 0 0 178.534 173.501 A68 68 0 1 1 178.534 82.499 A18 18 0 0 0 205.287 58.41 Z"/><path class="l" d="M116 78 Q130 78 130 92 V138 H160 Q174 138 174 152 Q174 166 160 166 H116 Q102 166 102 152 V92 Q102 78 116 78 Z M234 128 A14 14 0 1 1 206 128 A14 14 0 1 1 234 128 Z"/></svg>
-        <span class="brand-text"><span class="brand-name">C-LAB</span></span>
-      </a>
-      <div class="topbar-spacer"></div>
-      <div class="topbar-actions">
-                <button class="icon-btn" type="button" id="theme-btn" aria-label="Switch colour theme" title="Switch colour theme"><span data-icon="sun"></span></button>
-        <a class="btn btn-primary" href="/?topic=hosting&amp;source=lab#contact">Hosting</a>
-      </div>
-    </header>
+  <header class="lg-top lg-chrome">
+    <a class="lg-brand" href="#top" aria-label="C-LAB, back to top"><svg class="lg-mk" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path class="c" d="M205.287 58.41 A104 104 0 1 0 205.287 197.59 A18 18 0 0 0 178.534 173.501 A68 68 0 1 1 178.534 82.499 A18 18 0 0 0 205.287 58.41 Z"/><path class="l" d="M116 78 Q130 78 130 92 V138 H160 Q174 138 174 152 Q174 166 160 166 H116 Q102 166 102 152 V92 Q102 78 116 78 Z M234 128 A14 14 0 1 1 206 128 A14 14 0 1 1 234 128 Z"/></svg><span>C-LAB</span></a>
+    <nav class="lg-tabs" aria-label="Page sections">
+      <a href="#top" data-spy="top">Overview</a>
+      <a href="#status" data-spy="status">Status</a>
+      <a href="#runs" data-spy="runs">What runs here</a>
+      <a href="#specs" data-spy="specs">Hardware</a>
+      <a href="#services" data-spy="services">Hosting</a>
+      <a href="/lab/build">The build</a>
+      <a href="/">Portfolio</a>
+    </nav>
+    <span class="lg-sp"></span>
+    <span class="lg-state info hide-sm" id="comms-pulse" data-tone="off"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,128a71.69,71.69,0,0,1-15.78,44.91L83.09,71.78A71.95,71.95,0,0,1,200,128ZM56,128a71.95,71.95,0,0,0,116.91,56.22L71.78,83.09A71.69,71.69,0,0,0,56,128Zm180,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-20,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span class="st-text">Connecting</span></span>
+    <a class="lg-btn" href="/?topic=hosting&amp;source=lab#contact">Hosting</a>
+  </header>
+  <nav class="lg-tabbar lg-chrome" aria-label="Page sections (mobile)">
+    <a href="#top" data-spy="top"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg>Home</a>
+    <a href="#status" data-spy="status"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M240,128a8,8,0,0,1-8,8H204.94l-37.78,75.58A8,8,0,0,1,160,216h-.4a8,8,0,0,1-7.08-5.14L95.35,60.76,63.28,131.31A8,8,0,0,1,56,136H24a8,8,0,0,1,0-16H50.85L88.72,36.69a8,8,0,0,1,14.76.46l57.51,151,31.85-63.71A8,8,0,0,1,200,120h32A8,8,0,0,1,240,128Z"/></svg>Status</a>
+    <a href="#runs" data-spy="runs"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg>Runs</a>
+    <a href="#services" data-spy="services"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M208,136H48a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm0,64H48V152H208v48Zm0-160H48A16,16,0,0,0,32,56v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40Zm0,64H48V56H208v48ZM192,80a12,12,0,1,1-12-12A12,12,0,0,1,192,80Zm0,96a12,12,0,1,1-12-12A12,12,0,0,1,192,176Z"/></svg>Hosting</a>
+    <a href="/"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>Portfolio</a>
+  </nav>
 
-    <div class="banner" id="banner" role="status" data-tone="info" hidden></div>
-
-    <div class="card-main">
-      <aside class="sidebar" id="sidebar" aria-label="Page navigation">
-        <div class="sidebar-head only-mobile">
-          <span class="nav-title">C-LAB</span>
-          <button class="icon-btn" type="button" id="nav-close" aria-label="Close navigation"><span data-icon="x"></span></button>
+  <main class="lg-main" id="view" tabindex="-1">
+    <div id="top">
+      <nav class="seo-breadcrumbs" aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList"><ol><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/"><span itemprop="name">Cauzlab</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/lab" aria-current="page"><span itemprop="name">C-LAB</span></a><meta itemprop="position" content="2"></li></ol></nav>
+      <section class="lg-hero" aria-labelledby="lab-title">
+        <p class="lg-when rise"><span class="lg-state info" id="pulse" data-tone="off"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,128a71.69,71.69,0,0,1-15.78,44.91L83.09,71.78A71.95,71.95,0,0,1,200,128ZM56,128a71.95,71.95,0,0,0,116.91,56.22L71.78,83.09A71.69,71.69,0,0,0,56,128Zm180,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-20,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span class="st-text">Checking</span></span><span class="num" id="uptime-text"></span></p>
+        <h1 class="rise" id="lab-title">Inside my home lab.</h1>
+        <p class="lg-verdict rise" id="verdict" role="status" data-tone="info"><em>Checking the lab…</em></p>
+        <p class="lg-lede rise">I’m Cauz. C-LAB is the home server setup I built for media, files, DNS and game servers. This page shows the work behind it and a read-only status snapshot.</p>
+        <div class="lg-actions rise">
+          <a class="lg-btn lg-btn-lg" href="/lab/build">See the build<svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+          <a class="lg-ghost lg-btn-lg" href="#runs">See what runs here</a>
+          <span class="lg-updated num" id="updated"></span>
         </div>
-        <nav class="nav" aria-label="Page sections">
-          <div class="nav-group">
-            <div class="nav-group-label">Monitor</div>
-            <a class="nav-link" href="#top" data-spy="top"><span data-icon="grid"></span><span>Overview</span></a>
-            <a class="nav-link" href="#status" data-spy="status"><span data-icon="bell"></span><span>Live status</span></a>
-            <a class="nav-link" href="#runs" data-spy="runs"><span data-icon="box"></span><span>What runs here</span></a>
-          </div>
-          <div class="nav-group">
-            <div class="nav-group-label">The lab</div>
-            <a class="nav-link" href="#specs" data-spy="specs"><span data-icon="layers"></span><span>Hardware</span></a>
-            <a class="nav-link" href="#services" data-spy="services"><span data-icon="code"></span><span>Ask about hosting</span></a>
-          </div>
-          <div class="nav-group">
-            <div class="nav-group-label">More</div>
-            <a class="nav-link" href="/lab/build"><span data-icon="code"></span><span>How I built C-LAB</span></a>
-            <a class="nav-link" href="/"><span data-icon="external"></span><span>Portfolio</span></a>
-          </div>
-        </nav>
-        <div class="sidebar-foot">
-          <div class="host-line"><span class="eng-label">Access</span><span class="badge">View only</span></div>
-          <div class="host-line"><span class="eng-label">Feed</span><span class="comms" id="comms-side" data-state="unknown"><span class="led" id="comms-side-led" data-tone="off"></span><span id="comms-side-text">Connecting</span></span></div>
-        </div>
-      </aside>
-      <main class="main content enter" id="view" tabindex="-1">
-      <div id="top">
-<nav class="seo-breadcrumbs" aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList"><ol><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/"><span itemprop="name">Cauzlab</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/lab" aria-current="page"><span itemprop="name">C-LAB</span></a><meta itemprop="position" content="2"></li></ol></nav>
-        <div class="showcase-hero">
-        <header class="page-head">
-          <div class="head-main">
-            <span class="greet" id="greet"><span class="badge" id="pulse" data-tone="off"><span class="led" id="pulse-led" data-tone="off"></span><span id="pulse-text">Checking</span></span><span class="muted num" id="uptime-text"></span></span>
-            <h1 class="page-title lab-title">Inside my<br>home lab.</h1>
-            <p class="page-sub lab-lede">I’m Cauz. C-LAB is the home server setup I built for media, files, DNS and game servers. This page shows the work behind it and a read-only status snapshot.</p>
-          </div>
-          <div class="page-actions">
-            <span class="updated" id="updated"></span>
-            <a class="btn btn-primary" href="/lab/build">See the build</a>
-            <a class="btn" href="#runs">See what runs here</a>
-          </div>
-        </header>
-
-      <section class="build-preview" aria-labelledby="build-preview-title">
-        <div class="preview-bar"><span id="build-preview-title">C-LAB / Control panel</span><span>Interface preview</span></div>
-        <a class="proof-image" href="/lab/build" aria-label="Open the C-LAB build walkthrough"><img src="/lab/images/control-panel.png" width="1512" height="1150" alt="C-LAB control panel interface preview with sample data" fetchpriority="high"></a>
-        <div class="proof-caption"><span>Interface preview · sample data</span><a href="/lab/build">How I built C-LAB →</a></div>
       </section>
-      </div>
-      <div class="section-head"><h2 class="section-title lg">Published status</h2><p class="muted">The numbers below come from the lab’s public snapshot. Check the update time before treating them as current.</p></div>
-
-        <section class="panel" aria-labelledby="gauges-title">
-          <div class="panel-head"><h2 class="panel-title" id="gauges-title">Host telemetry</h2><span class="muted small">Published readings · warning / critical thresholds</span></div>
-          <div class="panel-body">
-            <div class="gauges" id="gauges">
-              <figure class="gauge" data-key="cpu"><div class="gauge-dial"></div><figcaption><span class="gauge-name">CPU</span><span class="gauge-cap">&nbsp;</span><span class="gauge-sp"></span></figcaption></figure>
-              <figure class="gauge" data-key="mem"><div class="gauge-dial"></div><figcaption><span class="gauge-name">Memory</span><span class="gauge-cap">&nbsp;</span><span class="gauge-sp"></span></figcaption></figure>
-              <figure class="gauge" data-key="disk"><div class="gauge-dial"></div><figcaption><span class="gauge-name">Storage</span><span class="gauge-cap">&nbsp;</span><span class="gauge-sp"></span></figcaption></figure>
-              <figure class="gauge" data-key="ct"><div class="gauge-dial"></div><figcaption><span class="gauge-name">Containers up</span><span class="gauge-cap">&nbsp;</span><span class="gauge-sp"></span></figcaption></figure>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" id="status" aria-labelledby="status-title">
-          <div class="section-head"><h2 class="section-title lg" id="status-title">Live status</h2></div>
-          <div class="tiles" id="strip">
-            <div class="tile" data-key="alerts"><div class="tile-label"><span class="eng-label">Alerts</span></div><div class="tile-value"><span class="val val-lg"><span class="val-n">–</span></span></div><div class="tile-sub">Reading…</div></div>
-            <div class="tile" data-key="backup"><div class="tile-label"><span class="eng-label">Backups</span></div><div class="tile-value"><span class="val val-lg"><span class="val-n">–</span></span></div><div class="tile-sub">Reading…</div></div>
-            <div class="tile" data-key="sync"><div class="tile-label"><span class="eng-label">Cloud sync</span></div><div class="tile-value"><span class="val val-lg"><span class="val-n">–</span></span></div><div class="tile-sub">Reading…</div></div>
-            <div class="tile" data-key="streams"><div class="tile-label"><span class="eng-label">Streaming now</span></div><div class="tile-value"><span class="val val-lg"><span class="val-n">–</span></span></div><div class="tile-sub">Reading…</div></div>
-          </div>
-        </section>
-
-        <section class="section" id="runs" aria-labelledby="runs-title">
-          <div class="section-head"><h2 class="section-title lg" id="runs-title">What runs here</h2><span class="muted small">Services included in the published snapshot</span></div>
-          <div class="svc-grid" id="svc-grid">
-            <article class="panel svc" data-group="media"><div class="panel-head"><h3 class="panel-title">Media streaming</h3><span class="badge" data-tone="off"><span class="led" data-tone="off"></span><span class="svc-state">–</span></span></div><div class="panel-body"><p>Private movie and TV streaming with request, library and subtitle tools.</p><ul class="chips"></ul></div></article>
-            <article class="panel svc" data-group="cloud"><div class="panel-head"><h3 class="panel-title">Cloud storage and passwords</h3><span class="badge" data-tone="off"><span class="led" data-tone="off"></span><span class="svc-state">–</span></span></div><div class="panel-body"><p>Self-hosted file sync and a password vault, backed by databases that stay private.</p><ul class="chips"></ul></div></article>
-            <article class="panel svc" data-group="dns"><div class="panel-head"><h3 class="panel-title">DNS and ad-blocking</h3><span class="badge" data-tone="off"><span class="led" data-tone="off"></span><span class="svc-state">–</span></span></div><div class="panel-body"><p>Network-wide DNS filtering that blocks ads and trackers for every device at home.</p><ul class="chips"></ul></div></article>
-            <article class="panel svc" data-group="monitor"><div class="panel-head"><h3 class="panel-title">Monitoring and security</h3><span class="badge" data-tone="off"><span class="led" data-tone="off"></span><span class="svc-state">–</span></span></div><div class="panel-body"><p>Metrics, alerting and a security sentinel watch the lab 24/7 and raise the alarm early.</p><ul class="chips"></ul></div></article>
-            <article class="panel svc" data-group="auto"><div class="panel-head"><h3 class="panel-title">Automation</h3><span class="badge" data-tone="off"><span class="led" data-tone="off"></span><span class="svc-state">–</span></span></div><div class="panel-body"><p>A rules engine, chat-ops bot and update notifier handle the routine jobs.</p><ul class="chips"></ul></div></article>
-            <article class="panel svc" data-group="games"><div class="panel-head"><h3 class="panel-title">Game servers</h3><span class="badge" data-tone="off"><span class="led" data-tone="off"></span><span class="svc-state">–</span></span></div><div class="panel-body"><p>A community game server with its own public tunnel.</p><ul class="chips"></ul></div></article>
-            <article class="panel svc" data-group="platform"><div class="panel-head"><h3 class="panel-title">Platform and networking</h3><span class="badge" data-tone="off"><span class="led" data-tone="off"></span><span class="svc-state">–</span></span></div><div class="panel-body"><p>The gateway, tunnel and control center that tie the lab together and keep it safe.</p><ul class="chips"></ul></div></article>
-          </div>
-        </section>
-
-        <section class="section grid-2" id="specs" aria-labelledby="specs-title">
-          <div class="panel">
-            <div class="panel-head"><h2 class="panel-title" id="specs-title">Hardware</h2><span class="muted small">Single workstation</span></div>
-            <div class="panel-body">
-              <dl class="kv">
-                <div><dt>Processor</dt><dd>AMD Ryzen 5 5600G, 6 cores / 12 threads</dd></div>
-                <div><dt>Memory</dt><dd class="num" id="sp-mem">–</dd></div>
-                <div><dt>Storage</dt><dd class="num" id="sp-disk">–</dd></div>
-                <div><dt>Network</dt><dd>Wired home connection. Public access goes only through an outbound encrypted tunnel, so no ports are opened to the internet.</dd></div>
-                <div><dt>Running for</dt><dd class="num" id="sp-up">–</dd></div>
-              </dl>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="panel-head"><h2 class="panel-title" id="built-title">How it is built</h2></div>
-            <div class="panel-body">
-              <dl class="kv">
-                <div><dt>Containerised</dt><dd>Docker Compose defines the container services. Shared storage, networking and the host remain common dependencies.</dd></div>
-                <div><dt>Backed up daily</dt><dd>Scheduled backups run daily. Archive checks and restore checks are separate; a successful backup alone does not establish recovery.</dd></div>
-                <div><dt>Encrypted offsite copy</dt><dd>Backups are copied to two encrypted USB drives, and one of them is the offsite copy, kept apart from the server.</dd></div>
-                <div><dt>Monitoring</dt><dd>Metrics and alerts help me investigate service failures and resource pressure.</dd></div>
-                <div><dt>Private by design</dt><dd>Admin tools are not on the public internet, and this page shows names and numbers only.</dd></div>
-              </dl>
-            </div>
-          </div>
-        </section>
-
-              <section class="hosting" id="services" aria-labelledby="hosting-title">
-        <div class="hosting-hero">
-          <p class="hosting-kicker">C-LAB / Independent hosting</p>
-          <h2 id="hosting-title">Hosting for small projects</h2>
-          <p class="hosting-intro">I can host selected websites, bots and game servers on C-LAB. Tell me what the project needs; I’ll check capacity and agree on setup and support with you.</p>
-          <div class="hosting-actions"><a class="hosting-primary" href="/?topic=hosting&amp;source=lab#contact">Ask about hosting ↗</a><a href="#status">View published status ↑</a></div>
-          <p class="hosting-note">Small-scale hosting · Enquiries open · Availability confirmed per project</p>
-        </div>
-        <div class="hosting-heading"><p class="hosting-kicker">Hosting options</p><h2>What I can host</h2><p>Choose a starting point. We’ll agree on resources, setup, support and a monthly quote before anything goes live.</p></div>
-        <div class="hosting-grid">
-          <article><span>01 / PLAY</span><h3>Minecraft servers</h3><p>Minecraft hosting for a small group or community. Get help with the initial setup, whitelist and your preferred mods.</p><ul><li>Private community servers</li><li>Modpack compatibility reviewed first</li><li>Backup and resource plan agreed upfront</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Ask about game hosting ↗</a></article>
-          <article><span>02 / AUTOMATE</span><h3>Bots and scheduled jobs</h3><p>A place for Discord bots, scheduled jobs and lightweight automations that shouldn’t depend on your laptop staying open.</p><ul><li>Node.js and Python projects</li><li>Help with deployment and configuration</li><li>Resource limits suited to your workload</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Ask about bot hosting ↗</a></article>
-          <article><span>03 / PUBLISH</span><h3>Websites</h3><p>Hosting for portfolios, landing pages and small websites, with help getting your project onto its own domain.</p><ul><li>Static sites and lightweight web apps</li><li>Domain and HTTPS setup scoped together</li><li>Updates and maintenance by agreement</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Ask about website hosting ↗</a></article>
-          <article><span>04 / BUILD</span><h3>Apps and staging</h3><p>A staging environment for an app, a client demo or a private dashboard.</p><ul><li>Small APIs and containerized apps</li><li>Access requirements reviewed together</li><li>Short-term projects welcome</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Ask about app hosting ↗</a></article>
-          <article><span>05 / EXPERIMENT</span><h3>Development jobs</h3><p>Lightweight Docker builds and development jobs, considered individually according to capacity and isolation needs.</p><ul><li>Reviewed projects only</li><li>Scheduled jobs with agreed limits</li><li>Availability on request</li></ul><a href="/?topic=hosting&amp;source=lab#contact">Discuss a build workload ↗</a></article>
-          <aside><p class="hosting-kicker">Capacity and limits</p><h3>A home lab, run by one person</h3><p>This is an independently operated home lab. It suits hobby projects, small communities and experiments with flexible uptime needs.</p><p>Tell me your stack, expected usage and budget. I’ll confirm whether the lab can support it.</p><a href="/?topic=hosting&amp;source=lab#contact">Discuss your requirements ↗</a></aside>
-        </div>
-        <div class="hosting-process"><div><span>01 / Tell me</span><h3>Share the project.</h3><p>What it runs, who uses it, and what you need help with.</p></div><div><span>02 / Scope it</span><h3>Agree on the details.</h3><p>Capacity, pricing, backups and support are confirmed before you commit.</p></div><div><span>03 / Deploy</span><h3>Check the deployment.</h3><p>We check the deployment and agree how updates and support will work.</p></div></div>
-        <details class="hosting-faq"><summary>What should I know before enquiring?</summary><p>The lab runs on a residential connection and a single workstation. Maintenance, power or connectivity interruptions can happen; there is no enterprise uptime guarantee. Backup retention, recovery arrangements and support hours are agreed for each project. You can request a copy of your project data when leaving.</p></details>
-
-      </section>
-
-        <section class="section" id="host" aria-labelledby="host-title">
-          <div class="panel cta-panel">
-            <div class="panel-head"><h2 class="panel-title" id="host-title">Hosting</h2><span class="badge"><span class="led" data-tone="ok"></span>Open to enquiries</span></div>
-            <div class="panel-body cta-grid">
-              <div>
-                <h2 class="cta-title">Host your service on C-LAB</h2>
-                <p class="cta-lede">Send me your stack, expected usage and budget. I’ll confirm capacity and discuss backups, maintenance and support before agreeing to host it.</p>
-                <div class="cta-actions">
-                  <a class="btn btn-primary btn-lg" href="/?topic=hosting&amp;source=lab#contact">Ask about hosting</a>
-                  <a class="btn btn-lg" href="mailto:urcauzz@gmail.com?subject=Hosting%20on%20C-LAB">Email instead</a>
-                </div>
-                <p class="muted small cta-fine">Home-hosted and run by one person, so talk it through first. Not a data centre.</p>
-              </div>
-              <ul class="can-host" aria-label="What can be hosted">
-                <li><strong>Websites and web apps</strong><span>Static sites, Next.js and Node apps</span></li>
-                <li><strong>Bots and automations</strong><span>Discord and Telegram bots, scheduled jobs</span></li>
-                <li><strong>Databases</strong><span>PostgreSQL and Redis for your project</span></li>
-                <li><strong>Game servers</strong><span>Minecraft and other community servers</span></li>
-                <li><strong>Media and files</strong><span>Streaming libraries and file sync</span></li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <footer class="lab-foot">
-          <span class="foot-brand"><svg class="brand-clab mono" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M80 24 L232 24 L200 56 L93.25 56 L56 93.25 L56 162.75 L93.25 200 L184 200 L152 232 L80 232 L24 176 L24 80 Z"/><path d="M72 104 L104 72 L104 152 L232 152 L200 184 L99.88 184 L72 156.12 Z"/></svg>C-LAB</span>
-          <span class="muted small">Read-only snapshot. No control access. No IP addresses, paths or accounts are shown. Refreshes every minute.</span>
-          <a class="link-accent small" href="/">Portfolio</a>
-        </footer>
-      </div>
-      </main>
+      <div class="lg-pills rise" id="pills" aria-label="Summary"></div>
     </div>
-  </div>
-  <noscript><p class="muted lab-noscript">Status readings need JavaScript. The build walkthrough is available without it.</p></noscript>
+
+    <div class="lg-banner-wrap"><div class="banner" id="banner" role="status" data-tone="info" hidden></div></div>
+
+    <section class="lg-panel lg-preview reveal" aria-labelledby="build-preview-title">
+      <div class="lg-preview-bar"><span id="build-preview-title">C-LAB / Control panel</span><span>Interface preview · sample data</span></div>
+      <a class="shot" href="/lab/build" aria-label="Open the C-LAB build walkthrough"><img src="/lab/images/control-panel.png" width="1440" height="1100" alt="C-LAB control panel interface preview with sample data" fetchpriority="high"></a>
+      <div class="lg-preview-cap"><p>Interface preview · sample data · <a href="/lab/build">How I built C-LAB →</a></p></div>
+    </section>
+
+    <section class="lg-section" aria-labelledby="gauges-title">
+      <div class="lg-head"><h2 id="gauges-title">Published status</h2><p>The numbers below come from the lab’s public snapshot. Check the update time before treating them as current.</p></div>
+      <div class="lg-panel lg-machine reveal">
+        <div class="lg-machine-head"><h2>Host telemetry</h2><p>Published readings · warning / critical thresholds</p></div>
+        <div class="gauges" id="gauges">
+          <figure class="gauge" data-key="cpu"><div class="gauge-dial"></div><figcaption><span class="gauge-name">CPU</span><span class="gauge-cap">&nbsp;</span><span class="gauge-sp"></span></figcaption></figure>
+          <figure class="gauge" data-key="mem"><div class="gauge-dial"></div><figcaption><span class="gauge-name">Memory</span><span class="gauge-cap">&nbsp;</span><span class="gauge-sp"></span></figcaption></figure>
+          <figure class="gauge" data-key="disk"><div class="gauge-dial"></div><figcaption><span class="gauge-name">Storage</span><span class="gauge-cap">&nbsp;</span><span class="gauge-sp"></span></figcaption></figure>
+          <figure class="gauge" data-key="ct"><div class="gauge-dial"></div><figcaption><span class="gauge-name">Containers up</span><span class="gauge-cap">&nbsp;</span><span class="gauge-sp"></span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="lg-section" id="status" aria-labelledby="status-title">
+      <div class="lg-head"><h2 id="status-title">Live status</h2></div>
+      <div class="lg-tiles" id="strip">
+        <div class="lg-tile lg-stat reveal" data-key="alerts"><div class="tile-label"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></svg>Alerts</div><div class="tile-value"><span class="val"><span class="val-n">–</span></span></div><div class="tile-sub">Reading…</div></div>
+        <div class="lg-tile lg-stat reveal" data-key="backup"><div class="tile-label"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M208,136H48a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm0,64H48V152H208v48Zm0-160H48A16,16,0,0,0,32,56v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40Zm0,64H48V56H208v48ZM192,80a12,12,0,1,1-12-12A12,12,0,0,1,192,80Zm0,96a12,12,0,1,1-12-12A12,12,0,0,1,192,176Z"/></svg>Backups</div><div class="tile-value"><span class="val"><span class="val-n">–</span></span></div><div class="tile-sub">Reading…</div></div>
+        <div class="lg-tile lg-stat reveal" data-key="sync"><div class="tile-label"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M160,40A88.09,88.09,0,0,0,81.29,88.67,64,64,0,1,0,72,216h88a88,88,0,0,0,0-176Zm0,160H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.11A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,72,72Z"/></svg>Cloud sync</div><div class="tile-value"><span class="val"><span class="val-n">–</span></span></div><div class="tile-sub">Reading…</div></div>
+        <div class="lg-tile lg-stat reveal" data-key="streams"><div class="tile-label"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07-22.62,6L147.42,51.83Zm-66.69,17.6,28.12,16.24-36.94,9.75L88.53,67.37Zm-79.4,44.62-6-22.08,26.5-7L94.69,89.4ZM208,200H48V120H208v80Z"/></svg>Streaming now</div><div class="tile-value"><span class="val"><span class="val-n">–</span></span></div><div class="tile-sub">Reading…</div></div>
+      </div>
+    </section>
+
+    <section class="lg-section" id="runs" aria-labelledby="runs-title">
+      <div class="lg-head"><h2 id="runs-title">What runs here</h2><p>Services included in the published snapshot</p></div>
+      <div class="lg-grid" id="svc-grid">
+        <article class="lg-tile lg-card lg-svc reveal" data-group="media"><div class="lg-card-head"><h3>Media streaming</h3><span class="lg-state info" data-tone="off"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,128a71.69,71.69,0,0,1-15.78,44.91L83.09,71.78A71.95,71.95,0,0,1,200,128ZM56,128a71.95,71.95,0,0,0,116.91,56.22L71.78,83.09A71.69,71.69,0,0,0,56,128Zm180,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-20,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span class="st-text">Checking</span></span></div><p>Private movie and TV streaming with request, library and subtitle tools.</p><ul class="lg-chips"></ul></article>
+        <article class="lg-tile lg-card lg-svc reveal" data-group="cloud"><div class="lg-card-head"><h3>Cloud storage and passwords</h3><span class="lg-state info" data-tone="off"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,128a71.69,71.69,0,0,1-15.78,44.91L83.09,71.78A71.95,71.95,0,0,1,200,128ZM56,128a71.95,71.95,0,0,0,116.91,56.22L71.78,83.09A71.69,71.69,0,0,0,56,128Zm180,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-20,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span class="st-text">Checking</span></span></div><p>Self-hosted file sync and a password vault, backed by databases that stay private.</p><ul class="lg-chips"></ul></article>
+        <article class="lg-tile lg-card lg-svc reveal" data-group="dns"><div class="lg-card-head"><h3>DNS and ad-blocking</h3><span class="lg-state info" data-tone="off"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,128a71.69,71.69,0,0,1-15.78,44.91L83.09,71.78A71.95,71.95,0,0,1,200,128ZM56,128a71.95,71.95,0,0,0,116.91,56.22L71.78,83.09A71.69,71.69,0,0,0,56,128Zm180,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-20,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span class="st-text">Checking</span></span></div><p>Network-wide DNS filtering that blocks ads and trackers for every device at home.</p><ul class="lg-chips"></ul></article>
+        <article class="lg-tile lg-card lg-svc reveal" data-group="monitor"><div class="lg-card-head"><h3>Monitoring and security</h3><span class="lg-state info" data-tone="off"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,128a71.69,71.69,0,0,1-15.78,44.91L83.09,71.78A71.95,71.95,0,0,1,200,128ZM56,128a71.95,71.95,0,0,0,116.91,56.22L71.78,83.09A71.69,71.69,0,0,0,56,128Zm180,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-20,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span class="st-text">Checking</span></span></div><p>Metrics, alerting and a security sentinel watch the lab 24/7 and raise the alarm early.</p><ul class="lg-chips"></ul></article>
+        <article class="lg-tile lg-card lg-svc reveal" data-group="auto"><div class="lg-card-head"><h3>Automation</h3><span class="lg-state info" data-tone="off"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,128a71.69,71.69,0,0,1-15.78,44.91L83.09,71.78A71.95,71.95,0,0,1,200,128ZM56,128a71.95,71.95,0,0,0,116.91,56.22L71.78,83.09A71.69,71.69,0,0,0,56,128Zm180,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-20,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span class="st-text">Checking</span></span></div><p>A rules engine, chat-ops bot and update notifier handle the routine jobs.</p><ul class="lg-chips"></ul></article>
+        <article class="lg-tile lg-card lg-svc reveal" data-group="games"><div class="lg-card-head"><h3>Game servers</h3><span class="lg-state info" data-tone="off"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,128a71.69,71.69,0,0,1-15.78,44.91L83.09,71.78A71.95,71.95,0,0,1,200,128ZM56,128a71.95,71.95,0,0,0,116.91,56.22L71.78,83.09A71.69,71.69,0,0,0,56,128Zm180,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-20,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span class="st-text">Checking</span></span></div><p>A community game server with its own public tunnel.</p><ul class="lg-chips"></ul></article>
+        <article class="lg-tile lg-card lg-svc reveal" data-group="platform"><div class="lg-card-head"><h3>Platform and networking</h3><span class="lg-state info" data-tone="off"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,128a71.69,71.69,0,0,1-15.78,44.91L83.09,71.78A71.95,71.95,0,0,1,200,128ZM56,128a71.95,71.95,0,0,0,116.91,56.22L71.78,83.09A71.69,71.69,0,0,0,56,128Zm180,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-20,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span class="st-text">Checking</span></span></div><p>The gateway, tunnel and control center that tie the lab together and keep it safe.</p><ul class="lg-chips"></ul></article>
+      </div>
+    </section>
+
+    <section class="lg-section" id="specs" aria-labelledby="specs-title">
+      <div class="lg-grid two">
+        <div class="lg-panel lg-pad reveal">
+          <h2 id="specs-title">Hardware</h2>
+          <dl class="lg-kv">
+            <div><dt>Processor</dt><dd>AMD Ryzen 5 5600G, 6 cores / 12 threads</dd></div>
+            <div><dt>Memory</dt><dd class="num" id="sp-mem">–</dd></div>
+            <div><dt>Storage</dt><dd class="num" id="sp-disk">–</dd></div>
+            <div><dt>Network</dt><dd>Wired home connection. Public access goes only through an outbound encrypted tunnel, so no ports are opened to the internet.</dd></div>
+            <div><dt>Running for</dt><dd class="num" id="sp-up">–</dd></div>
+          </dl>
+        </div>
+        <div class="lg-panel lg-pad reveal">
+          <h2 id="built-title">How it is built</h2>
+          <dl class="lg-kv">
+            <div><dt>Containerised</dt><dd>Docker Compose defines the container services. Shared storage, networking and the host remain common dependencies.</dd></div>
+            <div><dt>Backed up daily</dt><dd>Scheduled backups run daily. Archive checks and restore checks are separate; a successful backup alone does not establish recovery.</dd></div>
+            <div><dt>Encrypted offsite copy</dt><dd>Backups are copied to two encrypted USB drives, and one of them is the offsite copy, kept apart from the server.</dd></div>
+            <div><dt>Monitoring</dt><dd>Metrics and alerts help me investigate service failures and resource pressure.</dd></div>
+            <div><dt>Private by design</dt><dd>Admin tools are not on the public internet, and this page shows names and numbers only.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="lg-section" id="services" aria-labelledby="hosting-title">
+      <div class="lg-host-hero">
+        <p class="lg-kicker">C-LAB / Independent hosting</p>
+        <h2 id="hosting-title">Hosting for small projects</h2>
+        <p class="intro">I can host selected websites, bots and game servers on C-LAB. Tell me what the project needs; I’ll check capacity and agree on setup and support with you.</p>
+        <div class="lg-actions"><a class="lg-btn lg-btn-lg" href="/?topic=hosting&amp;source=lab#contact">Ask about hosting<svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a><a class="lg-ghost lg-btn-lg" href="#status">View published status</a></div>
+        <p class="lg-note-line">Small-scale hosting · Enquiries open · Availability confirmed per project</p>
+      </div>
+      <div class="lg-head lg-head-gap"><h2>What I can host</h2><p>Choose a starting point. We’ll agree on resources, setup, support and a monthly quote before anything goes live.</p></div>
+      <div class="lg-grid two">
+        <article class="lg-tile lg-host-card reveal"><span class="k">01 / PLAY</span><h3>Minecraft servers</h3><p>Minecraft hosting for a small group or community. Get help with the initial setup, whitelist and your preferred mods.</p><ul><li>Private community servers</li><li>Modpack compatibility reviewed first</li><li>Backup and resource plan agreed upfront</li></ul><div class="lg-links"><a href="/?topic=hosting&amp;source=lab#contact">Ask about game hosting<svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div></article>
+        <article class="lg-tile lg-host-card reveal"><span class="k">02 / AUTOMATE</span><h3>Bots and scheduled jobs</h3><p>A place for Discord bots, scheduled jobs and lightweight automations that shouldn’t depend on your laptop staying open.</p><ul><li>Node.js and Python projects</li><li>Help with deployment and configuration</li><li>Resource limits suited to your workload</li></ul><div class="lg-links"><a href="/?topic=hosting&amp;source=lab#contact">Ask about bot hosting<svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div></article>
+        <article class="lg-tile lg-host-card reveal"><span class="k">03 / PUBLISH</span><h3>Websites</h3><p>Hosting for portfolios, landing pages and small websites, with help getting your project onto its own domain.</p><ul><li>Static sites and lightweight web apps</li><li>Domain and HTTPS setup scoped together</li><li>Updates and maintenance by agreement</li></ul><div class="lg-links"><a href="/?topic=hosting&amp;source=lab#contact">Ask about website hosting<svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div></article>
+        <article class="lg-tile lg-host-card reveal"><span class="k">04 / BUILD</span><h3>Apps and staging</h3><p>A staging environment for an app, a client demo or a private dashboard.</p><ul><li>Small APIs and containerized apps</li><li>Access requirements reviewed together</li><li>Short-term projects welcome</li></ul><div class="lg-links"><a href="/?topic=hosting&amp;source=lab#contact">Ask about app hosting<svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div></article>
+        <article class="lg-tile lg-host-card reveal"><span class="k">05 / EXPERIMENT</span><h3>Development jobs</h3><p>Lightweight Docker builds and development jobs, considered individually according to capacity and isolation needs.</p><ul><li>Reviewed projects only</li><li>Scheduled jobs with agreed limits</li><li>Availability on request</li></ul><div class="lg-links"><a href="/?topic=hosting&amp;source=lab#contact">Discuss a build workload<svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div></article>
+        <aside class="lg-panel lg-host-card reveal"><span class="k">Capacity and limits</span><h3>A home lab, run by one person</h3><p>This is an independently operated home lab. It suits hobby projects, small communities and experiments with flexible uptime needs.</p><p>Tell me your stack, expected usage and budget. I’ll confirm whether the lab can support it.</p><div class="lg-links"><a href="/?topic=hosting&amp;source=lab#contact">Discuss your requirements<svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div></aside>
+      </div>
+      <div class="lg-process"><div class="reveal"><span class="k">01 / Tell me</span><h3>Share the project.</h3><p>What it runs, who uses it, and what you need help with.</p></div><div class="reveal"><span class="k">02 / Scope it</span><h3>Agree on the details.</h3><p>Capacity, pricing, backups and support are confirmed before you commit.</p></div><div class="reveal"><span class="k">03 / Deploy</span><h3>Check the deployment.</h3><p>We check the deployment and agree how updates and support will work.</p></div></div>
+      <details class="lg-faq"><summary>What should I know before enquiring?</summary><p>The lab runs on a residential connection and a single workstation. Maintenance, power or connectivity interruptions can happen; there is no enterprise uptime guarantee. Backup retention, recovery arrangements and support hours are agreed for each project. You can request a copy of your project data when leaving.</p></details>
+    </section>
+
+    <section class="lg-section" id="host" aria-labelledby="host-title">
+      <div class="lg-panel cta-panel reveal">
+        <div class="cta-grid">
+          <div>
+            <p class="lg-kicker"><span class="lg-state ok"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span class="st-text">Open to enquiries</span></span></p>
+            <h2 class="cta-title" id="host-title">Host your service on C-LAB</h2>
+            <p class="cta-lede">Send me your stack, expected usage and budget. I’ll confirm capacity and discuss backups, maintenance and support before agreeing to host it.</p>
+            <div class="lg-actions">
+              <a class="lg-btn lg-btn-lg" href="/?topic=hosting&amp;source=lab#contact">Ask about hosting</a>
+              <a class="lg-ghost lg-btn-lg" href="mailto:urcauzz@gmail.com?subject=Hosting%20on%20C-LAB">Email instead</a>
+            </div>
+            <p class="lg-note-line">Home-hosted and run by one person, so talk it through first. Not a data centre.</p>
+          </div>
+          <ul class="can-host" aria-label="What can be hosted">
+            <li><strong>Websites and web apps</strong><span>Static sites, Next.js and Node apps</span></li>
+            <li><strong>Bots and automations</strong><span>Discord and Telegram bots, scheduled jobs</span></li>
+            <li><strong>Databases</strong><span>PostgreSQL and Redis for your project</span></li>
+            <li><strong>Game servers</strong><span>Minecraft and other community servers</span></li>
+            <li><strong>Media and files</strong><span>Streaming libraries and file sync</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lg-foot">
+      <p>C-LAB · Read-only snapshot. No control access. No IP addresses, paths or accounts are shown. Refreshes every minute.</p>
+      <ul><li><a href="/">Portfolio</a></li><li><a href="/lab/build">How I built C-LAB</a></li></ul>
+    </footer>
+  </main>
+  <noscript><p class="lg-noscript">Status readings need JavaScript. The build walkthrough is available without it.</p></noscript>
 </body>
 </html>

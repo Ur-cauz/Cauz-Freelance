@@ -1,5 +1,5 @@
-// Rounded mint/coral mark shared with the current C-LAB control panel.
-export function ClabMark({ className = "brand-clab" }: { className?: string }) {
+// C-LAB mark: the ring takes the text colour and the L takes the lime accent (plain Lagoon palette, see lagoon.css .lg-mk).
+export function ClabMark({ className = "lg-mk" }: { className?: string }) {
   return (
     <svg viewBox="0 0 256 256" className={className} aria-hidden="true" focusable="false">
       <path className="c" d="M205.287 58.41 A104 104 0 1 0 205.287 197.59 A18 18 0 0 0 178.534 173.501 A68 68 0 1 1 178.534 82.499 A18 18 0 0 0 205.287 58.41 Z" />

@@ -35,3 +35,7 @@ Review patch: `/home/cauz/Cauz-public-showcase-review.patch` (includes new stati
 ## Domain switch
 
 Canonical URLs, sitemap base and social-image URLs still use `https://cauz.is-a.dev`. When the owner switches the Vercel domain to `cauzlab.in`, update `content/site.json` and the static metadata in `public/lab/index.html` and `public/lab/build.html` together. The existing absolute project/external links remain intentional. This change does not perform the domain switch.
+
+## 2026-12-10: Lagoon plain restyle (supersedes the mint/coral palette and both themes above)
+
+The public pages (`/`, `/lab`, `/lab/build`, `/client-status`) now use the C-LAB control panel's Lagoon plain design: dark only, neutral surfaces, one lime accent, Inter self-hosted, floating glass top bar plus a mobile tab bar, no sidebar, no theme toggle. Everything lives in `public/lagoon.css` (replaces `tokens.css`, `panel.css`, `showcase.css`, `lab/lab.css`, `lab/hosting.css`). Source of truth: `docs/design/ayaan-dashboard-v2-2026-12-08/` in the homeserver repo. `/lab` leads with a status sentence computed from the real snapshot (it never says "running" when services are stopped, stale or unreachable). Preview images are the design mockups (sample data) plus the display's own clock page; social cards are rebuilt with `scripts/render-social.cjs` as `*-lagoon-v1.png`. Tests: `tests/*.browser.cjs` accept `CHROMIUM_PATH`.

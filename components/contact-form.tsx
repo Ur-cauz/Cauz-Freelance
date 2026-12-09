@@ -90,10 +90,10 @@ export function ContactForm({ services, email }: { services: string[]; email: st
 
   if (status === "success") {
     return (
-      <div role="status" className="banner" data-tone="ok" style={{ display: "grid", gap: 6 }}>
-        <p style={{ fontSize: 18, fontWeight: 600 }}>Got it, thanks.</p>
-        <p className="muted">I’ll reply to the email you gave, usually with a few questions or a time to talk.</p>
-        <button type="button" onClick={reset} className="link-accent" style={{ background: "none", border: 0, padding: 0, cursor: "pointer", textAlign: "left" }}>
+      <div role="status" className="banner" data-tone="ok">
+        <p><strong>Got it, thanks.</strong></p>
+        <p>I’ll reply to the email you gave, usually with a few questions or a time to talk.</p>
+        <button type="button" onClick={reset} className="link-btn">
           Send another message
         </button>
       </div>
@@ -103,7 +103,7 @@ export function ContactForm({ services, email }: { services: string[]; email: st
   const describe = (field: Field) => (errors[field] ? { "aria-invalid": true, "aria-describedby": `${field}-error` } : {});
   const errorText = (field: Field) =>
     errors[field] ? (
-      <span id={`${field}-error`} className="field-msg" style={{ display: "block" }}>
+      <span id={`${field}-error`} className="field-msg">
         {errors[field]}
       </span>
     ) : null;
@@ -112,19 +112,19 @@ export function ContactForm({ services, email }: { services: string[]; email: st
     <form onSubmit={submit} noValidate className="form" aria-busy={status === "sending"}>
       <div className="form-row">
         <label className="block">
-          <span className="field-label" style={{ display: "block" }}>Name</span>
+          <span className="field-label">Name</span>
           <input name="name" autoComplete="name" maxLength={100} required className="input" {...describe("name")} />
           {errorText("name")}
         </label>
         <label className="block">
-          <span className="field-label" style={{ display: "block" }}>Email</span>
+          <span className="field-label">Email</span>
           <input name="email" type="email" autoComplete="email" inputMode="email" maxLength={254} required className="input" {...describe("email")} />
           {errorText("email")}
         </label>
       </div>
 
       <label className="block">
-        <span className="field-label" style={{ display: "block" }}>What do you need?</span>
+        <span className="field-label">What do you need?</span>
         <select ref={serviceRef} name="service" defaultValue="" required className="select" {...describe("service")}>
           <option value="" disabled>
             Choose one
@@ -139,7 +139,7 @@ export function ContactForm({ services, email }: { services: string[]; email: st
       </label>
 
       <label className="block">
-        <span className="field-label" style={{ display: "block" }}>Project details</span>
+        <span className="field-label">Project details</span>
         <textarea
           name="message"
           rows={5}
@@ -169,7 +169,7 @@ export function ContactForm({ services, email }: { services: string[]; email: st
       ) : null}
 
       <div className="form-foot">
-        <button type="submit" disabled={status === "sending"} className="btn btn-primary btn-lg">
+        <button type="submit" disabled={status === "sending"} className="lg-btn lg-btn-lg">
           {status === "sending" ? (
             <>
               <span className="spinner" aria-hidden="true" /> Sending…
@@ -180,8 +180,8 @@ export function ContactForm({ services, email }: { services: string[]; email: st
             </>
           )}
         </button>
-        <p className="muted small">
-          Or email <a className="link-accent" href={`mailto:${email}`}>{email}</a>
+        <p>
+          Or email <a href={`mailto:${email}`}>{email}</a>
         </p>
       </div>
 

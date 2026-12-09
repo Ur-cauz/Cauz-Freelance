@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e0f11">
   <title>How Cauz Built C-LAB | Cauzlab</title>
   <meta name="description" content="How Cauz built C-LAB’s control panel, always-on phone display, storage flow and recovery tools. A walkthrough with interface screenshots and build decisions.">
   <link rel="canonical" href="https://www.cauzlab.in/lab/build">
@@ -11,70 +12,83 @@
   <meta property="og:title" content="How Cauz Built C-LAB | Cauzlab">
   <meta property="og:description" content="How Cauz built C-LAB’s control panel, always-on phone display, storage flow and recovery tools. A walkthrough with interface screenshots and build decisions.">
   <meta property="og:url" content="https://www.cauzlab.in/lab/build">
-  <meta property="og:image" content="https://www.cauzlab.in/social/lab-mint-coral-v1.png">
+  <meta property="og:image" content="https://www.cauzlab.in/social/lab-lagoon-v1.png">
   <meta property="og:image:alt" content="Inside C-LAB. A custom control panel and a lab run at home. Preview uses demo data.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/lab/favicon.svg">
-  <link rel="stylesheet" href="/tokens.css">
-  <link rel="stylesheet" href="/panel.css">
-  <link rel="stylesheet" href="/showcase.css">
-  <script src="/lab/build.js" defer></script>
+  <link rel="stylesheet" href="/lagoon.css">
   <meta name="twitter:title" content="How Cauz Built C-LAB | Cauzlab">
   <meta name="twitter:description" content="How Cauz built C-LAB’s control panel, always-on phone display, storage flow and recovery tools. A walkthrough with interface screenshots and build decisions.">
   <meta property="og:site_name" content="Cauzlab">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="twitter:image" content="https://www.cauzlab.in/social/lab-mint-coral-v1.png">
+  <meta name="twitter:image" content="https://www.cauzlab.in/social/lab-lagoon-v1.png">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="build-shell">
-  <header class="build-nav"><a class="build-brand" href="/">CAUZ / C-LAB</a><nav aria-label="Main navigation"><a href="/lab">Public status</a><a href="/#work">Other projects</a><button class="btn" type="button" id="build-theme" hidden>Change theme</button></nav></header>
-  <main id="main" class="build-article" tabindex="-1">
+<header class="lg-top lg-chrome">
+  <a class="lg-brand" href="/" aria-label="Cauzlab, back to portfolio"><svg class="lg-mk" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path class="c" d="M205.287 58.41 A104 104 0 1 0 205.287 197.59 A18 18 0 0 0 178.534 173.501 A68 68 0 1 1 178.534 82.499 A18 18 0 0 0 205.287 58.41 Z"/><path class="l" d="M116 78 Q130 78 130 92 V138 H160 Q174 138 174 152 Q174 166 160 166 H116 Q102 166 102 152 V92 Q102 78 116 78 Z M234 128 A14 14 0 1 1 206 128 A14 14 0 1 1 234 128 Z"/></svg><span>Cauz</span></a>
+  <nav class="lg-tabs" aria-label="Main navigation">
+    <a href="/">Portfolio</a>
+    <a href="/lab">Public status</a>
+    <a href="/lab/build" aria-current="page">The build</a>
+    <a href="/#work">Other projects</a>
+  </nav>
+  <span class="lg-sp"></span>
+  <a class="lg-btn" href="/?topic=hosting&amp;source=lab#contact">Hosting</a>
+</header>
+<nav class="lg-tabbar lg-chrome" aria-label="Main navigation (mobile)">
+  <a href="/"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg>Portfolio</a>
+  <a href="/lab"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M240,128a8,8,0,0,1-8,8H204.94l-37.78,75.58A8,8,0,0,1,160,216h-.4a8,8,0,0,1-7.08-5.14L95.35,60.76,63.28,131.31A8,8,0,0,1,56,136H24a8,8,0,0,1,0-16H50.85L88.72,36.69a8,8,0,0,1,14.76.46l57.51,151,31.85-63.71A8,8,0,0,1,200,120h32A8,8,0,0,1,240,128Z"/></svg>Status</a>
+  <a href="/lab/build" aria-current="page"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM92.8,145.6a8,8,0,1,1-9.6,12.8l-32-24a8,8,0,0,1,0-12.8l32-24a8,8,0,0,1,9.6,12.8L69.33,128Zm58.89-71.4-32,112a8,8,0,1,1-15.38-4.4l32-112a8,8,0,0,1,15.38,4.4Zm53.11,60.2-32,24a8,8,0,0,1-9.6-12.8L186.67,128,163.2,110.4a8,8,0,1,1,9.6-12.8l32,24a8,8,0,0,1,0,12.8Z"/></svg>Build</a>
+  <a href="/#work"><svg viewBox="0 0 256 256" class="ic" aria-hidden="true" focusable="false"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>Projects</a>
+</nav>
+<main id="main" class="lg-main" tabindex="-1">
+<div class="lg-article">
 <nav class="seo-breadcrumbs" aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList"><ol><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/"><span itemprop="name">Cauzlab</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/lab"><span itemprop="name">C-LAB</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/lab/build" aria-current="page"><span itemprop="name">Build walkthrough</span></a><meta itemprop="position" content="3"></li></ol></nav>
-    <p class="proof-label">Build walkthrough · December 2026</p>
-    <h1>How I built C-LAB.</h1>
-    <p class="build-intro">I’m Cauz, and C-LAB is the home lab I share here on Cauzlab. I use it for media, files, DNS and game servers. I built the control panel and phone display to see what needs attention, follow transfers and manage the services in one place.</p>
+    <p class="k">Build walkthrough · December 2026</p>
+    <h1 class="rise">How I built C-LAB.</h1>
+    <p class="lg-intro">I’m Cauz, and C-LAB is the home lab I share here on Cauzlab. I use it for media, files, DNS and game servers. I built the control panel and phone display to see what needs attention, follow transfers and manage the services in one place.</p>
     <p class="muted">I use existing software for the services themselves. My work is in connecting them, writing the interfaces and automation, and maintaining the setup.</p>
-    <nav class="build-index" aria-label="Walkthrough sections"><a href="#control-panel">Control panel</a><a href="#phone">Phone display</a><a href="#storage">Storage</a><a href="#recovery">Recovery</a><a href="#public-view">Public view</a></nav>
+    <nav class="lg-index" aria-label="Walkthrough sections"><a href="#control-panel">Control panel</a><a href="#phone">Phone display</a><a href="#storage">Storage</a><a href="#recovery">Recovery</a><a href="#public-view">Public view</a></nav>
 
-    <section id="control-panel" class="build-section" aria-labelledby="panel-title">
-      <p class="proof-label">01 / Control panel</p><h2 id="panel-title">Control panel</h2>
+    <section id="control-panel" class="lg-bsec" aria-labelledby="panel-title">
+      <p class="k">01 / Control panel</p><h2 id="panel-title">Control panel</h2>
       <p>A server can have healthy containers and still have a failed upload or an old backup. The overview separates alerts, active work, resource use and service availability, so those problems have a place to show up.</p>
-      <figure><a href="/lab/images/control-panel.png" aria-label="Open full-size control panel preview"><img src="/lab/images/control-panel.png" width="1512" height="1150" alt="Control panel overview: Needs attention, Active work and Resources, rendered with sample data" fetchpriority="high"></a><figcaption>Actual interface code, rendered with sample data. The values shown are not live lab readings.</figcaption></figure>
-      <div class="build-notes"><div><h3>Daily navigation</h3><p>Cards and tables serve different jobs. Filters and view preferences stay in place when I return. Explore and the keyboard shortcut make the less-used pages reachable without filling the main screen.</p></div><div><h3>Service controls</h3><p>Opening an app and managing its container are separate actions. Details, logs and terminals stay close to the service; destructive actions keep their confirmation steps.</p></div></div>
+      <figure><a href="/lab/images/control-panel.png" aria-label="Open full-size control panel preview"><img src="/lab/images/control-panel.png" width="1440" height="1100" alt="Control panel home with sample data: a headline count of what needs attention, a backup warning with its fix button, app tiles by group, and a machine panel with CPU, memory and disk" fetchpriority="high"></a><figcaption>Design preview of the panel, rendered with sample data. The values shown are not live lab readings.</figcaption></figure>
+      <div class="lg-notes"><div><h3>Daily navigation</h3><p>Cards and tables serve different jobs. Filters and view preferences stay in place when I return. Explore and the keyboard shortcut make the less-used pages reachable without filling the main screen.</p></div><div><h3>Service controls</h3><p>Opening an app and managing its container are separate actions. Details, logs and terminals stay close to the service; destructive actions keep their confirmation steps.</p></div></div>
     </section>
 
-    <section id="phone" class="build-section" aria-labelledby="phone-title">
-      <p class="proof-label">02 / Phone display</p><h2 id="phone-title">Phone status display</h2>
+    <section id="phone" class="lg-bsec" aria-labelledby="phone-title">
+      <p class="k">02 / Phone display</p><h2 id="phone-title">Phone status display</h2>
       <p>The landscape view keeps resources on the left, transfers and playback in the middle, and alerts and backup status on the right. Upload activity gets its own space instead of disappearing into a storage total.</p>
-      <figure><a href="/lab/images/phone-status.png" aria-label="Open full-size phone status preview"><img src="/lab/images/phone-status.png" width="940" height="423" alt="Landscape phone display showing sample upload activity, playback, resource readings and backup status" loading="lazy"></a><figcaption>Browser preview at 940 × 423 CSS pixels, with sample data. This is not a photograph of the device.</figcaption></figure>
-      <div class="build-notes"><div><h3>Touch when needed</h3><p>Tap a card to expand its details. Swipe between Status and Clock / Calendar. The screen stays read-only; it has no service controls.</p></div><div><h3>Quiet at night</h3><p>Automatic night colours run from 22:00 to 07:00 in the display’s local time. Day and Night overrides are available on the screen.</p></div></div>
-      <figure><a href="/lab/images/phone-calendar.png" aria-label="Open full-size clock and calendar preview"><img src="/lab/images/phone-calendar.png" width="940" height="423" alt="Phone clock and monthly calendar page in night colours" loading="lazy"></a><figcaption>The second page: local clock, monthly calendar and display controls.</figcaption></figure>
+      <figure><a href="/lab/images/phone-status.png" aria-label="Open full-size phone status preview"><img src="/lab/images/phone-status.png" width="1600" height="720" alt="Landscape phone display with sample data: a headline, a backup warning with a hold-to-act button, favourite app tiles and CPU, temperature, apps and backup readings" loading="lazy"></a><figcaption>Browser preview at 800 × 360 CSS pixels, with sample data. This is not a photograph of the device.</figcaption></figure>
+      <div class="lg-notes"><div><h3>Touch when needed</h3><p>Tap a card to expand its details. Swipe between Status and Clock / Calendar. The screen stays read-only; it has no service controls.</p></div><div><h3>Quiet at night</h3><p>Automatic night colours run from 22:00 to 07:00 in the display’s local time. Day and Night overrides are available on the screen.</p></div></div>
+      <figure><a href="/lab/images/phone-calendar.png" aria-label="Open full-size clock and calendar preview"><img src="/lab/images/phone-calendar.png" width="1600" height="720" alt="Phone clock and monthly calendar page in the plain dark theme" loading="lazy"></a><figcaption>The second page: local clock, monthly calendar and display controls. Rendered from the display’s own page in a browser; it carries no lab readings.</figcaption></figure>
       <p>Missing data stays missing. A successful refresh does not make every source current, and one zero-speed reading does not prove an upload has stalled. The interface shows freshness and progress only when the source supplies them.</p>
     </section>
 
-    <section id="storage" class="build-section" aria-labelledby="storage-title">
-      <p class="proof-label">03 / Storage</p><h2 id="storage-title">Media and storage</h2>
+    <section id="storage" class="lg-bsec" aria-labelledby="storage-title">
+      <p class="k">03 / Storage</p><h2 id="storage-title">Media and storage</h2>
       <p>The media setup combines local storage, Teldrive and Jellyfin. I added status reporting around the transfer flow so I can distinguish available capacity from work still in progress.</p>
-      <ol class="build-flow" aria-label="Media preparation flow"><li><strong>Cloud copy</strong>The existing cloud copy remains available.</li><li><strong>Local preparation</strong>A selected title can be copied to local storage for playback.</li><li><strong>Release local space</strong>The prepared local copy can be removed while retaining the cloud original.</li></ol>
+      <ol class="lg-flow" aria-label="Media preparation flow"><li><strong>Cloud copy</strong>The existing cloud copy remains available.</li><li><strong>Local preparation</strong>A selected title can be copied to local storage for playback.</li><li><strong>Release local space</strong>The prepared local copy can be removed while retaining the cloud original.</li></ol>
       <p>This lets me prepare a title locally without creating a second library item to manage. Transfer reporting exposes the filename, operation and available progress information; it does not make up an ETA when the source cannot provide one.</p>
     </section>
 
-    <section id="recovery" class="build-section" aria-labelledby="recovery-title">
-      <p class="proof-label">04 / Recovery</p><h2 id="recovery-title">Backups and recovery</h2>
+    <section id="recovery" class="lg-bsec" aria-labelledby="recovery-title">
+      <p class="k">04 / Recovery</p><h2 id="recovery-title">Backups and recovery</h2>
       <p>Backup status belongs beside the services it protects. I keep the outcome and last successful backup visible, and keep recovery details in the control panel.</p>
-      <div class="build-notes"><div><h3>Checksums and restore checks</h3><p>A checksum can confirm that an archive matches its recorded hash. It cannot prove the application will recover. I treat isolated restore checks as separate evidence.</p></div><div><h3>Changes with a way back</h3><p>Before changing a running interface, I keep a copy of the previous files, test the new version and record what changed. Browser checks and checks on the physical phone are recorded separately.</p></div></div>
+      <div class="lg-notes"><div><h3>Checksums and restore checks</h3><p>A checksum can confirm that an archive matches its recorded hash. It cannot prove the application will recover. I treat isolated restore checks as separate evidence.</p></div><div><h3>Changes with a way back</h3><p>Before changing a running interface, I keep a copy of the previous files, test the new version and record what changed. Browser checks and checks on the physical phone are recorded separately.</p></div></div>
       <p>This is a home lab on a single workstation and a residential connection. Power, network and maintenance interruptions remain part of running it.</p>
     </section>
 
-    <section id="public-view" class="build-section" aria-labelledby="public-title">
-      <p class="proof-label">05 / Public view</p><h2 id="public-title">Public status, private controls</h2>
+    <section id="public-view" class="lg-bsec" aria-labelledby="public-title">
+      <p class="k">05 / Public view</p><h2 id="public-title">Public status, private controls</h2>
       <p>The public status page reads a published snapshot. It does not connect visitors to the control panel. The screenshots here use sample data, and the public feed leaves out private addresses, file paths and account details.</p>
       <p>The private panel, phone display and public status page have different access roles. Showing the work does not require exposing the controls.</p>
       <p><a href="/lab">Open the public status page →</a></p>
     </section>
-  </main>
-  <footer class="build-footer"><a href="/">Back to portfolio</a><a href="/?topic=hosting&amp;source=lab#contact">Ask about hosting</a><a href="mailto:urcauzz@gmail.com">Email Cauz</a></footer>
 </div>
+  <footer class="lg-foot"><p>Cauzlab · Sample data in screenshots. Live numbers are on the public status page.</p><ul><li><a href="/">Back to portfolio</a></li><li><a href="/?topic=hosting&amp;source=lab#contact">Ask about hosting</a></li><li><a href="mailto:urcauzz@gmail.com">Email Cauz</a></li></ul></footer>
+  </main>
 </body>
 </html>
