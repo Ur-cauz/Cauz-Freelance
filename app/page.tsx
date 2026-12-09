@@ -14,6 +14,7 @@ const NAV: NavItem[] = [
   { href: "#services", label: "Services", icon: "stack", spy: "services", bar: true },
   { href: "#about", label: "About", icon: "user", spy: "about" },
   { href: "#contact", label: "Contact", icon: "envelope-simple", spy: "contact", bar: true },
+  { href: "/lab/build", label: "The build", icon: "code" },
   { href: "/lab", label: "C-LAB", icon: "hard-drives", bar: true }
 ];
 
@@ -102,8 +103,9 @@ function SectionHead({ id, title, children }: { id: string; title: string; child
 export default async function HomePage() {
   const year = new Date().getFullYear();
   const live = await getLabLive();
-  const allUp = live ? live.up === live.total : false;
-  const status = live ? { tone: allUp ? ("ok" as const) : ("warn" as const), text: `C-LAB ${live.up}/${live.total} up`, href: "/lab" } : null;
+  const allUp = live ? live.up === live.total && live.unhealthy === 0 && live.online : false;
+  const notHealthy = live ? (live.online ? live.total - live.up + live.unhealthy : live.total) : 0;
+  const status = live ? { tone: allUp ? ("ok" as const) : ("warn" as const), text: !live.online ? "C-LAB offline" : allUp ? `C-LAB ${live.up}/${live.total} up` : `C-LAB ${notHealthy} not healthy`, href: "/lab" } : null;
 
   return (
     <>
@@ -132,10 +134,12 @@ export default async function HomePage() {
               {live ? (
                 <a className={`lg-pill ${allUp ? "ok" : "warn"}`} href="/lab">
                   <Icon name={allUp ? "check-circle" : "warning"} weight="fill" />
-                  {allUp ? "All C-LAB services running" : `${live.total - live.up} C-LAB service${live.total - live.up === 1 ? "" : "s"} down`}
-                  <small>
-                    {live.up}/{live.total} up
-                  </small>
+                  {allUp ? "All C-LAB services running" : !live.online ? "C-LAB is offline" : `${notHealthy} C-LAB service${notHealthy === 1 ? "" : "s"} not healthy`}
+                  {allUp ? (
+                    <small>
+                      {live.up}/{live.total} up
+                    </small>
+                  ) : null}
                 </a>
               ) : null}
             </div>

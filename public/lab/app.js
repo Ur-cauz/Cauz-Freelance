@@ -26,7 +26,7 @@ const GROUP_OF = new Map(Object.entries(GROUPS).flatMap(([g, names]) => names.ma
 const ICONS = {"check-circle": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z", "warning": "M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z", "warning-circle": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z", "info": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z", "prohibit": "M200,128a71.69,71.69,0,0,1-15.78,44.91L83.09,71.78A71.95,71.95,0,0,1,200,128ZM56,128a71.95,71.95,0,0,0,116.91,56.22L71.78,83.09A71.69,71.69,0,0,0,56,128Zm180,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-20,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z", "pulse": "M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm-8,96H188.64L159,188a8,8,0,0,1-6.95,4h-.46a8,8,0,0,1-6.89-4.84L103,89.92,79,132a8,8,0,0,1-7,4H48a8,8,0,0,1,0-16H67.36L97.05,68a8,8,0,0,1,14.3.82L153,166.08l24-42.05a8,8,0,0,1,6.95-4h24a8,8,0,0,1,0,16Z"};
 
 const $ = (s, r = document) => r.querySelector(s);
-const feed = { data: null, etag: null, timer: null };
+const feed = { data: null, etag: null, timer: null, stale: false, failed: false };
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 const fmt = (v, d = 0) => (isNum(v) ? v.toFixed(d) : "–");
 
@@ -128,25 +128,32 @@ function tile(key, tone, value, unit, sub, meter) {
   }
 }
 
-/* Honest summary of one snapshot: counts what is down, never assumes. */
+const isUp = (c) => (c.status ?? c.state) === "running" && c.health !== "unhealthy" && c.health !== "starting";
+
+/* Honest summary of one snapshot: counts what is down from both the summary and the container list, never assumes. */
 function assess(d) {
   const sum = d.summary || {}, host = d.host || {}, b = d.backup || {};
-  const tot = isNum(sum.containers_total) ? sum.containers_total : (d.containers || []).length;
-  const up = isNum(sum.running) ? sum.running : 0;
-  const down = Math.max(sum.stopped || 0, Math.max(0, tot - up));
-  const sick = sum.unhealthy || 0;
+  const list = d.containers || [];
+  const tot = Math.max(isNum(sum.containers_total) ? sum.containers_total : 0, list.length);
+  const listUp = list.filter(isUp).length;
+  const up = Math.min(isNum(sum.running) ? sum.running : 0, list.length ? listUp : Infinity);
+  const sick = Math.max(sum.unhealthy || 0, list.filter((c) => (c.status ?? c.state) === "running" && !isUp(c)).length);
+  const down = Math.max(sum.stopped || 0, list.filter((c) => (c.status ?? c.state) !== "running").length, Math.max(0, tot - up - sick));
   const alarms = sum.alarms_active || 0;
+  const checksBad = isNum(sum.services_total) && isNum(sum.services_ok) ? Math.max(0, sum.services_total - sum.services_ok) : 0;
   const online = host.status === "online";
   const backup = b.status === "success" ? "ok" : b.status === "running" ? "running" : "check";
   let tone = "ok", head = "", rest = "";
   const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const allRunning = `All ${tot} services are running.`;
   if (!online) { tone = "crit"; head = "The lab is offline"; rest = host.status ? `Host reports “${host.status}”.` : "The host did not report a status."; }
   else if (down > 0) { tone = "warn"; head = `${plural(down, "service")} stopped`; rest = `${up} of ${tot} running.`; }
-  else if (sick > 0) { tone = "warn"; head = `${plural(sick, "service")} unhealthy`; rest = `${up} of ${tot} running.`; }
-  else if (alarms > 0) { tone = "warn"; head = `${plural(alarms, "alert")} active`; rest = `All ${tot} services are running.`; }
-  else if (backup === "check") { tone = "warn"; head = "The last backup needs a look"; rest = `All ${tot} services are running.`; }
+  else if (sick > 0) { tone = "warn"; head = `${plural(sick, "service")} not healthy`; rest = `${up} of ${tot} healthy.`; }
+  else if (checksBad > 0) { tone = "warn"; head = `${plural(checksBad, "service check")} failing`; rest = allRunning; }
+  else if (alarms > 0) { tone = "warn"; head = `${plural(alarms, "alert")} active`; rest = allRunning; }
+  else if (backup === "check") { tone = "warn"; head = "The last backup needs a look"; rest = allRunning; }
   else { head = `All ${tot} services running`; rest = backup === "running" ? "A backup is in progress." : ""; }
-  return { tone, head, rest, up, tot, down, sick, alarms, online, backup };
+  return { tone, head, rest, up, tot, down, sick, alarms, online, backup, bad: down + sick + checksBad };
 }
 
 const SEV = { ok: ["check-circle", "ok"], warn: ["warning", "warn"], crit: ["warning-circle", "crit"], info: ["info", "info"], off: ["prohibit", "info"] };
@@ -154,7 +161,8 @@ const SEV = { ok: ["check-circle", "ok"], warn: ["warning", "warn"], crit: ["war
 /* State badge: icon, label and a faint wash, never colour alone. */
 function paintState(el, tone, text) {
   const [ic, cls] = SEV[tone] || SEV.off;
-  el.className = `lg-state ${cls}`;
+  el.classList.remove("ok", "warn", "crit", "info");
+  el.classList.add("lg-state", cls);
   el.dataset.tone = tone;
   el.replaceChildren(icon(ic), h("span", { class: "st-text", text }));
 }
@@ -170,7 +178,9 @@ function render(d) {
   const sum = d.summary || {}, m = d.metrics || {}, host = d.host || {}, b = d.backup || {};
   const a = assess(d);
   const alarms = a.alarms;
-  const allUp = a.down === 0 && a.sick === 0;
+  const allUp = a.bad === 0;
+  // Stale or dead data: keep the last known numbers but never colour them as current health.
+  const S = feed.stale, T = (tone) => (S ? "info" : tone), last = S ? "Last known: " : "";
 
   $("#uptime-text").textContent = host.uptime_human ? `Up ${host.uptime_human}` : "";
   $("#sp-up").textContent = host.uptime_human || "–";
@@ -181,49 +191,54 @@ function render(d) {
   drawGauge(g("cpu"), { value: m.cpu_percent, readText: fmt(m.cpu_percent, 1), unit: "%", caption: `${host.cpu_threads || "–"} threads`, warn: 85, crit: 95 });
   drawGauge(g("mem"), { value: m.mem_percent, readText: fmt(m.mem_percent, 1), unit: "%", caption: isNum(m.mem_used_gib) ? `${fmt(m.mem_used_gib, 1)} / ${fmt(m.mem_total_gib, 1)} GiB` : "", warn: 85, crit: 92 });
   drawGauge(g("disk"), { value: m.disk_percent, readText: fmt(m.disk_percent, 1), unit: "%", caption: isNum(m.disk_used_gib) ? `${fmt(m.disk_used_gib)} / ${fmt(m.disk_total_gib)} GiB used` : "", warn: 85, crit: 95 });
-  drawGauge(g("ct"), { value: a.tot ? (a.up / a.tot) * 100 : null, readText: String(a.up), unit: a.tot ? `/${a.tot}` : "", caption: allUp ? "All running" : `${a.down + a.sick} not healthy`, tone: allUp ? "" : "err" });
+  drawGauge(g("ct"), { value: a.tot ? (a.up / a.tot) * 100 : null, readText: String(a.up), unit: a.tot ? `/${a.tot}` : "", caption: S ? "Last known" : allUp ? "All running" : `${a.bad} not healthy`, tone: S ? "off" : allUp ? "" : "err" });
 
-  tile("alerts", alarms ? "err" : allUp ? "ok" : "warn", String(alarms), "active", alarms ? "Something needs attention" : allUp ? "All systems normal. Every service is up." : `No alerts raised, but ${a.down + a.sick} service${a.down + a.sick === 1 ? " is" : "s are"} not healthy`);
-  tile("backup", a.backup === "ok" ? "ok" : a.backup === "running" ? "warn" : "err", a.backup === "ok" ? "OK" : a.backup === "running" ? "Running" : "Check", "", isNum(b.last_success_at) ? `Last good backup ${ago(b.last_success_age_seconds)}` : "No good backup on record");
+  tile("alerts", S ? "" : alarms ? "err" : allUp ? "ok" : "warn", String(alarms), "active", last + (alarms ? "Something needs attention" : allUp ? "All systems normal. Every service is up." : `No alerts raised, but ${a.bad} service${a.bad === 1 ? " is" : "s are"} not healthy`));
+  tile("backup", S ? "" : a.backup === "ok" ? "ok" : a.backup === "running" ? "warn" : "err", a.backup === "ok" ? "OK" : a.backup === "running" ? "Running" : "Check", "", last + (isNum(b.last_success_at) ? `Last good backup ${ago(b.last_success_age_seconds)}` : "No good backup on record"));
 
-  const migs = (d.migrations || []).filter((x) => isNum(x.percent));
+  const migs = (Array.isArray(d.migrations) ? d.migrations : []).filter((x) => isNum(x.percent));
   if (migs.length) {
     const done = migs.reduce((acc, x) => acc + (x.done_gib || 0), 0), total = migs.reduce((acc, x) => acc + (x.total_gib || 0), 0);
     const pct = total > 0 ? (done / total) * 100 : migs.reduce((acc, x) => acc + x.percent, 0) / migs.length;
     const active = migs.some((x) => x.active);
-    tile("sync", active ? "info" : "ok", pct.toFixed(0), "% synced", active ? "Moving the media library to cloud storage" : "Paused between runs", { pct, label: "Cloud sync progress" });
-  } else tile("sync", "ok", "Idle", "", "No transfer in progress");
+    tile("sync", S ? "" : active ? "info" : "ok", pct.toFixed(0), "% synced", last + (active ? "Moving the media library to cloud storage" : "Paused between runs"), { pct, label: "Cloud sync progress" });
+  } else tile("sync", S ? "" : "ok", "Idle", "", last + "No transfer in progress");
 
   const st = d.media?.active_streams;
-  tile("streams", "", isNum(st) ? String(st) : "–", "", isNum(st) ? (st === 1 ? "stream playing right now" : "streams playing right now") : "Not reported");
+  tile("streams", "", isNum(st) ? String(st) : "–", "", isNum(st) ? last + (st === 1 ? "stream playing right now" : "streams playing right now") : "Not reported");
 
   // Service cards from the container list (generic public names only)
   const by = new Map(Object.keys(GROUPS).concat("platform").map((k) => [k, []]));
   for (const c of d.containers || []) by.get(GROUP_OF.get(c.name) || "platform").push(c);
-  const isUp = (c) => (c.status ?? c.state) === "running" && c.health !== "unhealthy";
   for (const [key, list] of by) {
     const card = $(`.lg-svc[data-group="${key}"]`);
     if (!card) continue;
     const upN = list.filter(isUp).length;
-    const tone = !list.length ? "off" : upN === list.length ? "ok" : upN === 0 ? "crit" : "warn";
-    paintState($(".lg-state", card), tone, !list.length ? "No data" : `${upN}/${list.length} up`);
-    $(".lg-chips", card).replaceChildren(...list.map((c) => h("li", {}, h("span", { class: "dot", "data-tone": isUp(c) ? "ok" : "err", "aria-hidden": "true" }), c.name, h("span", { class: "sr-only", text: isUp(c) ? " (up)" : " (down)" }))));
+    const tone = !list.length || S ? "off" : upN === list.length ? "ok" : upN === 0 ? "crit" : "warn";
+    paintState($(".lg-state", card), tone, !list.length ? "No data" : S ? `${upN}/${list.length} last seen up` : `${upN}/${list.length} up`);
+    $(".lg-chips", card).replaceChildren(...list.map((c) => h("li", {}, h("span", { class: "dot", "data-tone": S ? "off" : isUp(c) ? "ok" : "err", "aria-hidden": "true" }), c.name, h("span", { class: "sr-only", text: isUp(c) ? " (up)" : " (down)" }))));
   }
   paintPills(a, host);
 }
 
 /* Summary pills under the headline: real counts only. */
 function paintPills(a, host) {
+  const S = feed.stale, T = (tone) => (S ? "info" : tone), pre = S ? "Last known: " : "";
+  const bad = a.bad > 0;
   const pills = [];
-  pills.push(h("span", { class: `lg-pill ${a.down + a.sick ? "warn" : "ok"}` }, icon(a.down + a.sick ? "warning" : "check-circle"), `${a.up}/${a.tot} up`));
-  pills.push(h("span", { class: `lg-pill ${a.alarms ? "crit" : "info"}` }, icon(a.alarms ? "warning-circle" : "info"), a.alarms ? `${a.alarms} alert${a.alarms === 1 ? "" : "s"}` : "0 alerts"));
-  pills.push(h("span", { class: `lg-pill ${a.backup === "ok" ? "ok" : "warn"}` }, icon(a.backup === "ok" ? "check-circle" : "warning"), a.backup === "ok" ? "Backup OK" : a.backup === "running" ? "Backup running" : "Backup needs a look"));
-  if (host.uptime_human) pills.push(h("span", { class: "lg-pill info" }, icon("pulse"), `Up ${host.uptime_human}`));
+  pills.push(h("span", { class: `lg-pill ${T(bad ? "warn" : "ok")}` }, icon(S ? "info" : bad ? "warning" : "check-circle"), `${pre}${a.up}/${a.tot} up`));
+  pills.push(h("span", { class: `lg-pill ${T(a.alarms ? "crit" : "info")}` }, icon(!S && a.alarms ? "warning-circle" : "info"), a.alarms ? `${pre}${a.alarms} alert${a.alarms === 1 ? "" : "s"}` : `${pre}0 alerts`));
+  pills.push(h("span", { class: `lg-pill ${T(a.backup === "ok" ? "ok" : "warn")}` }, icon(S ? "info" : a.backup === "ok" ? "check-circle" : "warning"), pre + (a.backup === "ok" ? "Backup OK" : a.backup === "running" ? "Backup running" : "Backup needs a look")));
+  if (host.uptime_human) pills.push(h("span", { class: "lg-pill info" }, icon("pulse"), `${pre}Up ${host.uptime_human}`));
   $("#pills").replaceChildren(...pills);
 }
 
 function validate(d) {
-  return d && typeof d === "object" && d.schema_version === SCHEMA && isNum(d.generated_at) && d.summary && Array.isArray(d.containers);
+  if (!d || typeof d !== "object" || d.schema_version !== SCHEMA || !isNum(d.generated_at) || !d.summary || typeof d.summary !== "object") return false;
+  if (!Array.isArray(d.containers) || !d.containers.every((c) => c && typeof c === "object" && typeof c.name === "string")) return false;
+  const { containers_total: tot, running } = d.summary;
+  // An empty or self-contradicting snapshot must read as unusable, never as "all 0 services running".
+  return Number.isInteger(tot) && tot > 0 && Number.isInteger(running) && running >= 0 && running <= tot;
 }
 
 function setState(tone, pulseText, commsText) {
@@ -241,21 +256,24 @@ function tick() {
   const d = feed.data;
   if (!d) return;
   const age = Date.now() / 1000 - d.generated_at;
+  const stale = age > STALE_S;
   const a = assess(d);
+  if (stale !== feed.stale) { feed.stale = stale; render(d); }
   $("#updated").textContent = "Updated " + (age < 90 ? "just now" : ago(age));
   if (age > DEAD_S) {
     setState("crit", "No report", "Feed stopped " + ago(age));
     paintVerdict({ tone: "crit", head: "No report from the lab for " + ago(age).replace(" ago", ""), rest: "What you see is the last known state." });
     banner("The lab has not reported for " + ago(age).replace(" ago", "") + ". What you see is the last known state, not current.", "err");
-  } else if (age > STALE_S) {
+  } else if (stale) {
     setState("warn", "Stale", "Updated " + ago(age));
-    paintVerdict(a, `Last report ${ago(age)}: `);
+    paintVerdict({ ...a, tone: "info" }, `Last report ${ago(age)}: `);
     banner("Data is " + ago(age).replace(" ago", "") + " old. The lab may be briefly offline.", "warn");
   } else {
     const label = a.tone === "ok" ? "Online" : a.tone === "crit" ? "Offline" : "Degraded";
     setState(a.tone, label, "Live");
+    if (feed.failed) paintState($("#comms-pulse"), "warn", "Refresh failed");
     paintVerdict(a);
-    banner(null);
+    banner(feed.failed ? "Could not refresh just now. Showing the last data received." : null, "warn");
   }
 }
 
@@ -265,16 +283,18 @@ async function load() {
     const headers = { Accept: "application/vnd.github.raw+json" };
     if (feed.etag) headers["If-None-Match"] = feed.etag;
     const res = await fetch(FEED, { headers, cache: "no-cache", credentials: "omit", referrerPolicy: "no-referrer" });
-    if (res.status === 304) tick();
+    if (res.status === 304) { feed.failed = false; tick(); }
     else if (res.ok) {
       const data = await res.json();
       if (!validate(data)) throw new Error("unexpected data format");
       feed.data = data; feed.etag = res.headers.get("ETag") || null;
+      feed.failed = false;
+      feed.stale = Date.now() / 1000 - data.generated_at > STALE_S;
       render(data); tick();
     } else if (res.status === 403 || res.status === 429) throw new Error("busy, retrying");
     else throw new Error("feed error " + res.status);
   } catch (e) {
-    if (feed.data) { tick(); banner("Could not refresh just now (" + (e.message || "network") + "). Showing the last data received.", "warn"); }
+    if (feed.data) { feed.failed = true; tick(); banner("Could not refresh just now (" + (e.message || "network") + "). Showing the last data received.", "warn"); }
     else {
       setState("info", "Unavailable", "Offline");
       paintVerdict({ tone: "info", head: "Status unavailable right now", rest: "The published snapshot could not be loaded." });

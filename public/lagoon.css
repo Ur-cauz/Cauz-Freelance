@@ -78,12 +78,12 @@ a:hover { text-decoration-color: var(--text); }
 .lg-top { position: sticky; top: 12px; z-index: 30; margin: 12px auto 0; width: min(1240px, calc(100% - 24px)); height: 60px; border-radius: var(--r-pill);
   display: flex; align-items: center; padding: 0 10px 0 18px; }
 .lg-top > * + * { margin-left: var(--s-4); }
-.lg-brand { display: flex; align-items: center; font-weight: 650; letter-spacing: -.01em; font-size: var(--fs-18); color: var(--text); text-decoration: none; }
+.lg-brand { white-space: nowrap; min-height: 44px; display: flex; align-items: center; font-weight: 650; letter-spacing: -.01em; font-size: var(--fs-18); color: var(--text); text-decoration: none; }
 .lg-mk { width: 30px; height: 30px; margin-right: 10px; display: block; flex: none; }
 .lg-mk .c { fill: var(--text); }
 .lg-mk .l { fill: var(--accent); }
 .lg-tabs { display: flex; padding: 4px; border-radius: var(--r-pill); background: var(--well); margin-left: var(--s-6); }
-.lg-tabs a { height: 40px; padding: 0 18px; display: flex; align-items: center; border-radius: var(--r-pill); color: var(--text-2); text-decoration: none; font-weight: 550; font-size: var(--fs-14); margin-left: 2px; }
+.lg-tabs a { white-space: nowrap; height: 40px; padding: 0 18px; display: flex; align-items: center; border-radius: var(--r-pill); color: var(--text-2); text-decoration: none; font-weight: 550; font-size: var(--fs-14); margin-left: 2px; }
 .lg-tabs a:first-child { margin-left: 0; }
 .lg-tabs a:hover { color: var(--text); }
 .lg-tabs a[aria-current] { background: var(--accent); color: var(--on-accent); }
@@ -95,7 +95,7 @@ a:hover { text-decoration-color: var(--text); }
 
 /* ---------- Buttons, pills, chips ---------- */
 .lg-btn, .lg-ghost { height: 44px; padding: 0 20px; border-radius: var(--r-pill); display: inline-flex; align-items: center; justify-content: center; font: 650 var(--fs-14)/1 var(--font);
-  text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-press) var(--ease-out), opacity var(--dur-fade), background-color var(--dur-ui); }
+  text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-press) var(--ease-out), opacity var(--dur-fade); }
 .lg-btn { background: var(--accent); color: var(--on-accent); }
 .lg-btn:hover { background: var(--accent-hover); }
 .lg-ghost { background: var(--well); color: var(--text); }
@@ -106,7 +106,7 @@ a:hover { text-decoration-color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .lg-btn:active, .lg-ghost:active, .lg-pill:active, .lg-tabbar a:active { transform: none; opacity: .8; } }
 .lg-btn-lg { height: 48px; padding: 0 24px; font-size: var(--fs-16); }
 
-.lg-pill { height: 44px; padding: 0 16px 0 12px; border-radius: var(--r-pill); display: inline-flex; align-items: center; font-weight: 600; font-size: var(--fs-14); white-space: nowrap; color: var(--text); text-decoration: none; background: var(--well); transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-ui); }
+.lg-pill { height: 44px; padding: 0 16px 0 12px; border-radius: var(--r-pill); display: inline-flex; align-items: center; font-weight: 600; font-size: var(--fs-14); white-space: nowrap; color: var(--text); text-decoration: none; background: var(--well); transition: transform var(--dur-press) var(--ease-out); }
 a.lg-pill:hover { background: var(--well-2); }
 .lg-pill .ic { font-size: 20px; margin-right: 8px; }
 .lg-pill small { color: var(--text-2); font-weight: 500; font-size: var(--fs-14); margin-left: 6px; }
@@ -381,6 +381,11 @@ textarea.input { min-height: 132px; padding: 12px 14px; line-height: 1.5; resize
 /* ---------- Responsive ---------- */
 @media (max-width: 1023px) {
   .lg-tabs { display: none; }
+  .lg-main { padding-bottom: 120px; }
+  .lg-tabbar { display: flex; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); height: 64px; padding: 6px; border-radius: var(--r-pill); justify-content: space-between; max-width: 720px; margin: 0 auto; }
+  .lg-tabbar a { flex: 1 1 0; min-width: 0; margin: 0 2px; border-radius: var(--r-pill); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-2); text-decoration: none; font-size: 11px; font-weight: 600; transition: transform var(--dur-press) var(--ease-out); }
+  .lg-tabbar a .ic { font-size: 24px; margin-bottom: 2px; }
+  .lg-tabbar a[aria-current] { background: var(--accent); color: var(--on-accent); }
   .lg-feature { grid-template-columns: 1fr; }
   .lg-grid.two { grid-template-columns: 1fr; }
   .gauges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -388,11 +393,7 @@ textarea.input { min-height: 132px; padding: 12px 14px; line-height: 1.5; resize
 @media (max-width: 760px) {
   .lg-top { top: 8px; margin-top: 8px; width: calc(100% - 16px); height: 56px; padding-left: 14px; }
   .lg-top .lg-btn, .lg-top .lg-ghost.hide-sm, .lg-top .hide-sm { display: none; }
-  .lg-main { width: calc(100% - 32px); padding: var(--s-6) 0 120px; }
-  .lg-tabbar { display: flex; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); height: 64px; padding: 6px; border-radius: var(--r-pill); justify-content: space-between; }
-  .lg-tabbar a { flex: 1; min-width: 0; margin: 0 2px; border-radius: var(--r-pill); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-2); text-decoration: none; font-size: 11px; font-weight: 600; transition: transform var(--dur-press) var(--ease-out); }
-  .lg-tabbar a .ic { font-size: 24px; margin-bottom: 2px; }
-  .lg-tabbar a[aria-current] { background: var(--accent); color: var(--on-accent); }
+  .lg-main { width: calc(100% - 32px); padding-top: var(--s-6); }
   .lg-section { margin-top: var(--s-14); }
   .lg-hero h1 { max-width: none; }
   .lg-lede, .lg-intro { font-size: var(--fs-16); }
@@ -423,3 +424,9 @@ textarea.input { min-height: 132px; padding: 12px 14px; line-height: 1.5; resize
 /* The interface previews are cropped captures: fade the cut edge instead of showing a hard crop. */
 .lg-preview a.shot img { -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
 @media (max-width: 760px) { .lg-preview-bar span:last-child { display: none; } .lg-preview-bar { padding: 14px 18px; } }
+
+@media (max-width: 1240px) { .lg-top .hide-sm { display: none; } .lg-tabs a { padding: 0 14px; } }
+.lg-top .lg-pill { height: 44px; }
+.seo-breadcrumbs a { min-height: 44px; }
+.lg-machine-head h2, .lg-machine-head h3 { font: 650 var(--fs-22)/var(--lh-snug) var(--font); letter-spacing: -.02em; }
+.lg-hint { color: var(--text-3); font-size: var(--fs-14); font-weight: 550; margin-left: 8px; letter-spacing: 0; }
