@@ -55,6 +55,16 @@ const clientHeaders = [
   { key: "Cache-Control", value: "no-store" }
 ];
 
+// /mira-ui-test shows a separate Vercel project (design previews). Its overview
+// page frames its own pages, so framing is allowed from this site only.
+const MIRA_UI_TEST = "https://mira-ui-test.vercel.app";
+const previewCsp = csp({
+  "default-src": ["'self'"], "script-src": ["'self'", "'unsafe-inline'"], "style-src": ["'self'", "'unsafe-inline'"],
+  "img-src": ["'self'", "data:"], "font-src": ["'self'"], "connect-src": ["'self'"],
+  "frame-src": ["'self'"], "frame-ancestors": ["'self'"], "form-action": ["'self'"],
+  "base-uri": ["'self'"], "object-src": ["'none'"]
+});
+
 const common = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -62,6 +72,12 @@ const common = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" }
+];
+
+const previewHeaders = [
+  ...common.map((header) => (header.key === "X-Frame-Options" ? { ...header, value: "SAMEORIGIN" } : header)),
+  { key: "Content-Security-Policy", value: previewCsp },
+  { key: "X-Robots-Tag", value: "noindex, nofollow" }
 ];
 
 /** @type {import('next').NextConfig} */
@@ -72,8 +88,10 @@ const nextConfig = {
     return [
       { source: "/client-status", headers: [...common, ...clientHeaders] },
       { source: "/client-status/:path*", headers: [...common, ...clientHeaders] },
-      // Everything except /lab and /lab/*.
-      { source: "/((?!(?:lab|client-status)(?:/|$)).*)", headers: [...common, { key: "Content-Security-Policy", value: siteCsp }] },
+      { source: "/mira-ui-test", headers: previewHeaders },
+      { source: "/mira-ui-test/:path*", headers: previewHeaders },
+      // Everything except /lab, /client-status and /mira-ui-test.
+      { source: "/((?!(?:lab|client-status|mira-ui-test)(?:/|$)).*)", headers: [...common, { key: "Content-Security-Policy", value: siteCsp }] },
       { source: "/lab", headers: [...common, { key: "Content-Security-Policy", value: labCsp }] },
       { source: "/lab/:path*", headers: [...common, { key: "Content-Security-Policy", value: labCsp }] }
     ];
@@ -87,7 +105,7 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    return [{ source: "/client-status", destination: "/client-status/index.html" }, { source: "/lab/build", destination: "/lab/build.html" }, { source: "/lab", destination: "/lab/index.html" }];
+    return [{ source: "/mira-ui-test", destination: `${MIRA_UI_TEST}/` }, { source: "/mira-ui-test/:path*", destination: `${MIRA_UI_TEST}/:path*` }, { source: "/client-status", destination: "/client-status/index.html" }, { source: "/lab/build", destination: "/lab/build.html" }, { source: "/lab", destination: "/lab/index.html" }];
   }
 };
 
