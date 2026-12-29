@@ -32,7 +32,7 @@ const out=process.env.SCREENSHOT_DIR||'/tmp/cauz-showcase-review';
    await page.screenshot({path:`${out}/after-${route==='/'?'home':route.slice(1).replaceAll('/','-')}-${theme}-${width}.png`,fullPage:true});
  }
  for(const route of ['/','/lab']) {
-   // Lagoon chrome: tabs on desktop, a floating tab bar on phones. Only one of the two is visible.
+   // Tabs on desktop, a floating tab bar on phones. Only one of the two is visible.
    await page.setViewportSize({width:390,height:844}); await page.goto(base+route);
    assert(await page.locator('.lg-tabbar').isVisible()); assert(!(await page.locator('.lg-tabs').isVisible()));
    for(const a of await page.locator('.lg-tabbar a').all()) assert((await a.boundingBox()).height>=44,'tab bar target');

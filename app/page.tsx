@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { siteIdentity } from "@/lib/seo";
 import { ContactForm } from "@/components/contact-form";
 import { Icon } from "@/components/icon";
@@ -12,13 +11,22 @@ const NAV: NavItem[] = [
   { href: "#top", label: "Home", icon: "house", spy: "top", bar: true },
   { href: "#work", label: "Work", icon: "squares-four", spy: "work", bar: true },
   { href: "#services", label: "Services", icon: "stack", spy: "services", bar: true },
-  { href: "#about", label: "About", icon: "user", spy: "about" },
-  { href: "#contact", label: "Contact", icon: "envelope-simple", spy: "contact", bar: true },
-  { href: "/lab/build", label: "The build", icon: "code" },
-  { href: "/lab", label: "C-LAB", icon: "hard-drives", bar: true }
+  { href: "/lab", label: "C-LAB", icon: "hard-drives", bar: true },
+  { href: "#contact", label: "Contact", icon: "envelope-simple", spy: "contact", bar: true }
 ];
 
-const pad = (n: number) => String(n).padStart(2, "0");
+const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+// Where each sticker stands. The peaks in public/hills.svg and hills-phone.svg are drawn for these spots: eight across, or two rows of four.
+const WIDE = [120, 200, 110, 215, 125, 195, 105, 180];
+const PHONE = [90, 130, 84, 122, 225, 262, 218, 254];
+const TILT = [-7, 6, -4, 7, -6, 5, -7, 6];
+
+/** A die-cut sticker from public/stickers. Decorative: the name is always written next to it. */
+function Sticker({ id }: { id: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="st" src={`/stickers/${id}.svg`} width="84" height="84" alt="" />;
+}
 
 function ExtLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
   return (
@@ -29,74 +37,67 @@ function ExtLink({ href, label, children }: { href: string; label: string; child
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectBody({ project }: { project: Project }) {
   return (
-    <li className="reveal lg-tile lg-card">
-      <div className="lg-card-head">
-        <h3>{project.name}</h3>
-        <span className="lg-badges">
-          {project.language ? <span className="lg-badge">{project.language}</span> : null}
-          {project.stars ? (
-            <span className="lg-badge">
-              <span aria-hidden="true">★</span>&nbsp;{project.stars}
-              <span className="sr-only"> GitHub {project.stars === 1 ? "star" : "stars"}</span>
-            </span>
-          ) : null}
-        </span>
-      </div>
+    <>
+      {project.sticker ? <Sticker id={project.sticker} /> : null}
+      <h3>{project.name}</h3>
       <p>{project.description}</p>
-      <ul className="lg-chips" aria-label="Tags">
-        {project.stack.slice(0, 2).map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-      <div className="lg-links">
+      <p className="tech">{[project.language, ...project.stack.slice(0, 2)].filter(Boolean).join(", ")}</p>
+      <div className="go">
         {project.live ? (
-          <ExtLink href={project.live} label={`${project.name} live site`}>
-            Live site
+          <ExtLink href={project.live} label={`Open ${project.name}`}>
+            Open it
           </ExtLink>
         ) : null}
         {project.github ? (
-          <ExtLink href={project.github} label={`${project.name} source on GitHub`}>
-            Source
+          <ExtLink href={project.github} label={`${project.name} code on GitHub`}>
+            See the code
           </ExtLink>
         ) : null}
       </div>
-    </li>
+    </>
   );
 }
 
-function ServiceCard({ service }: { service: Service }) {
+function ProjectCard({ project }: { project: Project }) {
+  if (!project.image) {
+    return (
+      <li id={slug(project.name)} className="proj">
+        <ProjectBody project={project} />
+      </li>
+    );
+  }
   return (
-    <li className="reveal lg-tile lg-card">
-      <div className="lg-card-head">
-        <h3>{service.title}</h3>
+    <li id={slug(project.name)} className="proj wide">
+      <div>
+        <ProjectBody project={project} />
       </div>
-      <p>{service.note}</p>
-      <ul className="lg-chips" aria-label="Includes">
-        {service.items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-      {service.links?.length ? (
-        <div className="lg-links">
-          {service.links.map((l) => (
-            <a key={l.href} href={l.href}>
-              {l.label}
-            </a>
-          ))}
-        </div>
-      ) : null}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={project.image} alt={project.imageAlt ?? ""} width="1043" height="1400" loading="lazy" />
     </li>
   );
 }
 
-function SectionHead({ id, title, children }: { id: string; title: string; children?: React.ReactNode }) {
+function ServiceRow({ service }: { service: Service }) {
   return (
-    <div className="lg-head">
-      <h2 id={id}>{title}</h2>
-      {children ? <p>{children}</p> : null}
-    </div>
+    <li>
+      {service.sticker ? <Sticker id={service.sticker} /> : <span />}
+      <h3>{service.title}</h3>
+      <div>
+        <p>{service.note}</p>
+        <p>{service.items.join(", ")}</p>
+        {service.links?.length ? (
+          <div className="go">
+            {service.links.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </li>
   );
 }
 
@@ -105,7 +106,8 @@ export default async function HomePage() {
   const live = await getLabLive();
   const allUp = live ? live.up === live.total && live.unhealthy === 0 && live.online : false;
   const notHealthy = live ? (live.online ? live.total - live.up + live.unhealthy : live.total) : 0;
-  const status = live ? { tone: allUp ? ("ok" as const) : ("warn" as const), text: !live.online ? "C-LAB offline" : allUp ? `C-LAB ${live.up}/${live.total} up` : `C-LAB ${notHealthy} not healthy`, href: "/lab" } : null;
+  const status = live ? { tone: allUp ? ("ok" as const) : ("warn" as const), text: !live.online ? "C-LAB is offline" : allUp ? `C-LAB: all ${live.total} services running` : `C-LAB: ${notHealthy} ${notHealthy === 1 ? "service needs" : "services need"} a look`, href: "/lab" } : null;
+  const land = [{ id: "lab", name: "C-LAB", href: "#c-lab" }, ...projects.flatMap((p) => (p.sticker ? [{ id: p.sticker, name: p.name.replace(/^ESP32 /, "").replace(/^Leaderboard Bot$/, "Leaderboard"), href: `#${slug(p.name)}` }] : []))].slice(0, 8);
 
   return (
     <>
@@ -113,129 +115,101 @@ export default async function HomePage() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <SiteNav brand={site.name} items={NAV} status={status} cta={{ href: "#contact", label: "Contact" }} />
+      <SiteNav brand={site.name} items={NAV} status={status} />
 
-      <main id="main" className="lg-main" tabIndex={-1}>
+      <main id="main" tabIndex={-1}>
         <div id="top">
-          <section className="lg-hero" aria-labelledby="hero-title">
-            <p className="lg-when rise">{site.role}</p>
-            <h1 id="hero-title" className="rise">
-              {site.headline}
-            </h1>
-            <p className="lg-lede rise">{site.intro}</p>
-            <div className="lg-actions rise">
-              <a href="/lab/build" className="lg-btn lg-btn-lg">
-                See how I built C-LAB
-                <Icon name="arrow-right" />
+          <section className="home-hero" aria-labelledby="hero-title">
+            <h1 id="hero-title">{site.headline}</h1>
+            <p className="lg-lede">{site.intro}</p>
+            <div className="lg-actions">
+              <a href="#contact" className="lg-btn lg-btn-lg">
+                Tell me about your project
               </a>
               <a href="#work" className="lg-ghost lg-btn-lg">
-                Other projects
+                See my work
               </a>
-              {live ? (
-                <a className={`lg-pill ${allUp ? "ok" : "warn"}`} href="/lab">
-                  <Icon name={allUp ? "check-circle" : "warning"} weight="fill" />
-                  {allUp ? "All C-LAB services running" : !live.online ? "C-LAB is offline" : `${notHealthy} C-LAB service${notHealthy === 1 ? "" : "s"} not healthy`}
-                  {allUp ? (
-                    <small>
-                      {live.up}/{live.total} up
-                    </small>
-                  ) : null}
-                </a>
-              ) : null}
             </div>
           </section>
-
-          <section className="lg-panel lg-preview reveal" aria-labelledby="preview-title">
-            <div className="lg-preview-bar">
-              <span>C-LAB / Control panel</span>
-              <span>Interface preview · sample data</span>
-            </div>
-            <a className="shot" href="/lab/build#control-panel" aria-label="See the control panel walkthrough">
-              <Image unoptimized src="/lab/images/control-panel.png" width="1440" height="1100" alt="C-LAB control panel home with sample data: a headline count of what needs attention, a backup warning with its fix button, app tiles by group and a machine panel" priority />
-            </a>
-            <div className="lg-preview-cap">
-              <h2 id="preview-title">Alerts, activity and service controls.</h2>
-              <p>
-                Sample data · <a href="/lab/build">See the walkthrough →</a>
-              </p>
-            </div>
-          </section>
-
-          <section className="lg-panel lg-feature reveal" aria-labelledby="phone-feature-title">
-            <div>
-              <p className="k">The second screen</p>
-              <h2 id="phone-feature-title">
-                The phone
-                <br />
-                status display.
-              </h2>
-              <p>Transfers, playback, alerts and backups, visible at a glance. Tap for details or swipe over to a clock and calendar.</p>
-              <p>
-                <a href="/lab/build#phone">See the phone display →</a>
-              </p>
-            </div>
-            <a href="/lab/build#phone" aria-label="Read about the phone display">
-              <Image unoptimized src="/lab/images/phone-status.png" width="1600" height="720" alt="Landscape phone status display with sample data: a headline, a backup warning, favourite app tiles and resource readings" loading="lazy" />
-              <span className="lg-note">Phone interface · sample data</span>
-            </a>
-          </section>
+          <nav className="land" aria-label="Projects">
+            <picture>
+              <source media="(max-width: 960px)" srcSet="/hills-phone.svg" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/hills.svg" alt="" />
+            </picture>
+            <ul>
+              {land.map((p, i) => (
+                <li key={p.id} style={{ "--i": i, "--x": `${(i + 0.5) * 12.5}%`, "--y": `${WIDE[i]}px`, "--px": `${((i % 4) + 0.5) * 25}%`, "--py": `${PHONE[i]}px`, "--t": `${TILT[i]}deg` } as React.CSSProperties}>
+                  <a href={p.href}>
+                    <Sticker id={p.id} />
+                    <b>{p.name}</b>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-        {/* Work */}
+        <div className="lg-main">
+        <section id="c-lab" className="home-lab" aria-labelledby="lab-title">
+          <div>
+            <h2 id="lab-title">C-LAB is my home server.</h2>
+            <p>It runs my media, files, DNS and game servers. I built the control panel and the phone display that look after it.</p>
+            <div className="lg-actions">
+              <a href="/lab/build" className="lg-btn lg-btn-lg">
+                See how I built it
+              </a>
+              <a href="/lab" className="lg-ghost lg-btn-lg">
+                Live status
+              </a>
+            </div>
+          </div>
+          <figure className="home-shots">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <a className="cut" href="/lab/build#control-panel"><img src="/lab/images/panel-aurora.jpg" width="2160" height="1215" alt="The C-LAB control panel: “All quiet”, a card of server readings, and each app as a sticker on a line of hills" /></a>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <a className="cut" href="/lab/build#phone"><img src="/lab/images/phone-aurora.jpg" width="1600" height="720" alt="The phone display: a large clock, “32 apps running”, app stickers and four readings" loading="lazy" /></a>
+            <figcaption>The real screens, with sample data</figcaption>
+          </figure>
+        </section>
+
         <section className="lg-section" aria-labelledby="work">
-          <SectionHead id="work" title="Selected work">
-            Apps, bots and hardware projects. Source or live links are included where available.
-          </SectionHead>
-          <ol className="lg-grid two">
+          <h2 id="work" className="big">Things I’ve made</h2>
+          <ul className="work">
             {projects.map((project) => (
               <ProjectCard key={project.name} project={project} />
             ))}
-          </ol>
-          <p className="lg-more">
-            More on{" "}
+          </ul>
+          <p className="li-more">
+            There is more on{" "}
             <a href="https://github.com/Ur-cauz" target="_blank" rel="noopener noreferrer">
-              GitHub
+              my GitHub
             </a>
             .
           </p>
         </section>
 
-        {/* Services + process */}
         <section className="lg-section" aria-labelledby="services">
-          <SectionHead id="services" title="What I can build for you" />
-          <ul className="lg-grid">
+          <h2 id="services" className="big">What I can build for you</h2>
+          <ul className="serv">
             {site.services.map((service) => (
-              <ServiceCard key={service.title} service={service} />
+              <ServiceRow key={service.title} service={service} />
             ))}
           </ul>
-
-          <h3 className="lg-sub">How it works</h3>
-          <ol className="lg-steps">
-            {site.process.map((step, index) => (
-              <li key={step.title} className="reveal lg-tile">
-                <span className="n">{pad(index + 1)}</span>
-                <strong>{step.title}</strong>
-                <p>{step.copy}</p>
-              </li>
-            ))}
-          </ol>
         </section>
 
-        {/* About */}
-        <section className="lg-section" aria-labelledby="about">
-          <div className="lg-panel lg-pad reveal">
-            <h2 id="about">About</h2>
-            <p className="about-text">{site.about}</p>
-          </div>
+        <section className="lg-section me" aria-labelledby="about">
+          <h2 id="about" className="big">About me</h2>
+          <p>{site.about}</p>
         </section>
 
         {/* Testimonials: only rendered when real quotes exist in content/testimonials.json */}
         {testimonials.length ? (
           <section className="lg-section" aria-labelledby="kind-words">
-            <SectionHead id="kind-words" title="Kind words" />
+            <h2 id="kind-words" className="big">Kind words</h2>
             <ul className="lg-grid">
               {testimonials.map((t) => (
-                <li key={`${t.name}-${t.quote.slice(0, 16)}`} className="reveal lg-tile lg-card">
+                <li key={`${t.name}-${t.quote.slice(0, 16)}`} className="lg-tile lg-card">
                   <figure className="lg-quote">
                     <blockquote>“{t.quote}”</blockquote>
                     <figcaption>
@@ -249,20 +223,28 @@ export default async function HomePage() {
           </section>
         ) : null}
 
-        {/* Contact: the one primary action */}
         <section className="lg-section" aria-labelledby="contact">
           <div className="lg-contact">
             <div>
-              <p className="k">Contact</p>
-              <h2 id="contact">Tell me about your project.</h2>
-              <p className="lg-contact-lede">Tell me what you’re building. I’ll reply by email, and we can set up a short call if that helps.</p>
+              <h2 id="contact" className="big">Tell me about your project.</h2>
+              <ol className="how" aria-label="How it works">
+                {site.process.map((step) => (
+                  <li key={step.title}>
+                    <strong>{step.title}</strong>
+                    <p>{step.copy}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
             <div className="lg-panel lg-pad">
               <ContactForm services={site.contactServices} email={site.email} />
             </div>
           </div>
         </section>
+        </div>
+      </main>
 
+      <div className="end">
         <footer className="lg-foot">
           <p>
             © {year} {site.name}. {site.footerNote}
@@ -280,7 +262,7 @@ export default async function HomePage() {
             ))}
           </ul>
         </footer>
-      </main>
+      </div>
     </>
   );
 }

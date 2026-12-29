@@ -1,75 +1,84 @@
 [
   {
-    "name": "Rispense",
-    "description": "Safe-to-spend budgeting app for UPI users in India. The Android app is in development and the waitlist site is live.",
-    "language": "React Native",
-    "stack": [
-      "Expo",
-      "Firebase"
-    ],
-    "live": "https://rispense.app/"
-  },
-  {
     "name": "CJAM",
-    "description": "Open-source ESP32 development board with three NRF24L01+ radios, built for 2.4 GHz experiments, RF learning and wireless security research.",
+    "description": "An open-source ESP32 board with three radios, for 2.4 GHz experiments and learning about wireless security. The schematics, Gerber files and 3D case are all in the repo.",
     "language": "Hardware",
     "stack": [
       "ESP32",
       "PCB design"
     ],
     "stars": 2,
-    "github": "https://github.com/Ur-cauz/CJAM"
+    "github": "https://github.com/Ur-cauz/CJAM",
+    "sticker": "cjam",
+    "image": "/cjam.jpg",
+    "imageAlt": "A hand holding the CJAM circuit board, with three antennas along its top edge"
   },
   {
-    "name": "Core Discord Bot",
-    "description": "Discord bot for dev teams with task, bug and standup commands, analytics and a web dashboard.",
-    "language": "JavaScript",
+    "name": "Rispense",
+    "description": "A budgeting app for UPI users in India that shows what’s safe to spend. The waitlist is open and the Android app is in development.",
+    "language": "React Native",
     "stack": [
-      "Discord bot",
-      "Dashboard"
+      "Expo",
+      "Firebase"
     ],
-    "github": "https://github.com/Ur-cauz/Core---A-Discord-Bot"
-  },
-  {
-    "name": "Bot Monitor Dashboard",
-    "description": "Next.js dashboard and API for monitoring and controlling Termux bot processes over SSH.",
-    "language": "TypeScript",
-    "stack": [
-      "Next.js",
-      "SSH"
-    ],
-    "github": "https://github.com/Ur-cauz/Home-Server-Dashboard"
+    "live": "https://rispense.app/",
+    "sticker": "rispense"
   },
   {
     "name": "Cauzify",
-    "description": "Mobile-first Progressive Web App music player for Navidrome servers, with a dark glass-style interface.",
+    "description": "A music player for your own Navidrome server. It installs on your phone like an app.",
     "language": "JavaScript",
     "stack": [
       "PWA",
       "Navidrome"
     ],
     "live": "https://cauzify.vercel.app",
-    "github": "https://github.com/Ur-cauz/Cauzify"
+    "github": "https://github.com/Ur-cauz/Cauzify",
+    "sticker": "music"
+  },
+  {
+    "name": "Bot Monitor",
+    "description": "Watch, restart and stop bots running in Termux over SSH.",
+    "language": "TypeScript",
+    "stack": [
+      "Next.js",
+      "SSH"
+    ],
+    "github": "https://github.com/Ur-cauz/Home-Server-Dashboard",
+    "sticker": "dashboard"
   },
   {
     "name": "ESP32 Game Box",
-    "description": "Web-controlled game system on an ESP32: six buttons and LEDs, six classic games and a debug panel over its own WiFi access point.",
+    "description": "Six button-and-light games on an ESP32. Your phone joins its Wi-Fi and becomes the control panel.",
     "language": "C++",
     "stack": [
       "ESP32",
       "Embedded"
     ],
     "stars": 1,
-    "github": "https://github.com/Ur-cauz/ESP32-Game-Box"
+    "github": "https://github.com/Ur-cauz/ESP32-Game-Box",
+    "sticker": "gamebox"
   },
   {
-    "name": "Leaderboard Discord Bot",
-    "description": "Discord bot with message leaderboards, moderation commands, suggestions and a web dashboard for management.",
+    "name": "WasherOS",
+    "sticker": "washer",
+    "description": "A demo app for car wash businesses, with a QR code for each car, invoices and reports.",
+    "language": "TypeScript",
+    "stack": [
+      "Next.js",
+      "PWA"
+    ],
+    "github": "https://github.com/Ur-cauz/WasherOS"
+  },
+  {
+    "name": "Leaderboard Bot",
+    "description": "Message rankings, moderation and suggestions for a Discord server, managed from a web dashboard.",
     "language": "JavaScript",
     "stack": [
       "Discord bot",
       "Dashboard"
     ],
-    "github": "https://github.com/Ur-cauz/Multi-purpose-Discord-Bot"
+    "github": "https://github.com/Ur-cauz/Multi-purpose-Discord-Bot",
+    "sticker": "trophy"
   }
 ]

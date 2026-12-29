@@ -24,9 +24,11 @@ An array, shown top to bottom in "Selected work".
 |---------------|------------|----------|------------|------------------------------------|
 | `name`        | string     | yes      | 80 chars   |                                    |
 | `description` | string     | yes      | 400 chars  | One or two sentences.              |
-| `stack`       | string[]   | yes      | 80 each    | First 2 are shown as tags.         |
+| `stack`       | string[]   | yes      | 80 each    | First 2 are shown after `language`. |
+| `sticker`     | string     | no       | 40 chars   | File name in `public/stickers`, without `.svg`. Also puts the project on the hills. |
+| `image`       | path       | no       |            | Only for the first project: shown large, with `imageAlt`. |
 | `language`    | string     | no       | 40 chars   | Main language chip.                |
-| `stars`       | integer    | no       |            | GitHub stars; shown when above 0.  |
+| `stars`       | integer    | no       |            | GitHub stars; kept, not shown.  |
 | `live`        | URL        | no       |            | Live site. Omit if there is none.  |
 | `github`      | URL        | no       |            | Source code.                       |
 

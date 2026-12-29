@@ -1,8 +1,8 @@
 {
   "name": "Cauz",
   "role": "Developer & Computer Science student · Networking & IoT",
-  "headline": "C-LAB: my home server and the tools I built for it.",
-  "intro": "I’m Cauz, a computer science student working on web apps, networking and IoT. Cauzlab is where I share my projects, including C-LAB: my home server, custom control panel and dedicated phone display.",
+  "headline": "I build web apps, bots, home servers and the circuit boards to go with them.",
+  "intro": "I’m Cauz, a computer science student. I learn by building things and then keeping them running: the app on the phone, the server behind it, and sometimes the hardware too.",
   "about": "I learn by building and maintaining things I use. C-LAB gives me a place to work on networking, containers, storage and recovery. Alongside the lab, I build web apps, bots and ESP32 projects, and I’m working on Rispense for Android.",
   "now": "Working on C-LAB’s control panel and phone display, alongside Rispense for Android.",
   "email": "urcauzz@gmail.com",
@@ -19,43 +19,47 @@
   "services": [
     {
       "title": "Websites & web apps",
-      "note": "Interfaces that stay light and responsive.",
+      "note": "Sites and apps that load fast and work on every screen.",
       "items": [
         "Next.js",
         "React",
         "TypeScript",
         "Tailwind CSS"
-      ]
+      ],
+      "sticker": "web"
     },
     {
       "title": "Backends & integrations",
-      "note": "Practical server logic and integrations.",
+      "note": "The server side: accounts, forms and links to the other services you use.",
       "items": [
-        "Route handlers",
-        "Webhooks",
         "Node.js",
-        "Auth flows"
-      ]
+        "Webhooks",
+        "Sign-in",
+        "APIs"
+      ],
+      "sticker": "plug"
     },
     {
       "title": "Automation & bots",
-      "note": "Small systems that remove repetition.",
+      "note": "Small programs that do the repeated jobs for you.",
       "items": [
         "Discord bots",
         "Telegram bots",
-        "Cron tasks",
+        "Scheduled jobs",
         "Browser automation"
-      ]
+      ],
+      "sticker": "automation"
     },
     {
       "title": "IoT & embedded",
-      "note": "ESP32 projects, device interfaces and local networking.",
+      "note": "ESP32 devices, the screens that control them and the boards they sit on.",
       "items": [
         "ESP32",
-        "Embedded C/C++",
+        "C and C++",
         "Networking",
         "PCB design"
-      ]
+      ],
+      "sticker": "cjam"
     },
     {
       "title": "Hosting on my own lab",
@@ -75,13 +79,14 @@
           "label": "Ask about hosting",
           "href": "/?topic=hosting&source=lab#contact"
         }
-      ]
+      ],
+      "sticker": "lab"
     }
   ],
   "process": [
     {
       "title": "Tell me what you need",
-      "copy": "A few lines in the form below is plenty: the problem, who it is for, and any deadline."
+      "copy": "A few lines in the form is plenty: the problem, who it is for, and any deadline."
     },
     {
       "title": "We talk it through",
@@ -105,7 +110,7 @@
     "title": "Cauz | Cauzlab — Apps, Home Lab & IoT Projects",
     "description": "Cauz’s portfolio on Cauzlab: web apps, bots, ESP32 projects and C-LAB, a home server with a custom control panel and phone display.",
     "url": "https://www.cauzlab.in",
-    "ogImage": "https://www.cauzlab.in/social/home-lagoon-v1.png",
-    "ogImageAlt": "Cauzlab: C-LAB, a home server and the control panel built for it"
+    "ogImage": "https://www.cauzlab.in/social/home-aurora-v1.png",
+    "ogImageAlt": "Cauzlab. I build web apps, bots, home servers and the circuit boards to go with them."
   }
 }

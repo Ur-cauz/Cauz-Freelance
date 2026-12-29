@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0e0f11">
+  <meta name="theme-color" content="#04202c">
   <title>How Cauz Built C-LAB | Cauzlab</title>
   <meta name="description" content="How Cauz built C-LAB’s control panel, always-on phone display, storage flow and recovery tools. A walkthrough with interface screenshots and build decisions.">
   <link rel="canonical" href="https://www.cauzlab.in/lab/build">
@@ -12,16 +12,16 @@
   <meta property="og:title" content="How Cauz Built C-LAB | Cauzlab">
   <meta property="og:description" content="How Cauz built C-LAB’s control panel, always-on phone display, storage flow and recovery tools. A walkthrough with interface screenshots and build decisions.">
   <meta property="og:url" content="https://www.cauzlab.in/lab/build">
-  <meta property="og:image" content="https://www.cauzlab.in/social/lab-lagoon-v1.png">
-  <meta property="og:image:alt" content="Inside C-LAB. A custom control panel and a lab run at home. Preview uses demo data.">
+  <meta property="og:image" content="https://www.cauzlab.in/social/lab-aurora-v1.png">
+  <meta property="og:image:alt" content="C-LAB, my home server and the control panel I built for it. The picture uses sample data.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/lab/favicon.svg">
-  <link rel="stylesheet" href="/lagoon.css">
+  <link rel="stylesheet" href="/aurora.css">
   <meta name="twitter:title" content="How Cauz Built C-LAB | Cauzlab">
   <meta name="twitter:description" content="How Cauz built C-LAB’s control panel, always-on phone display, storage flow and recovery tools. A walkthrough with interface screenshots and build decisions.">
   <meta property="og:site_name" content="Cauzlab">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="twitter:image" content="https://www.cauzlab.in/social/lab-lagoon-v1.png">
+  <meta name="twitter:image" content="https://www.cauzlab.in/social/lab-aurora-v1.png">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -45,44 +45,43 @@
 <main id="main" class="lg-main" tabindex="-1">
 <div class="lg-article">
 <nav class="seo-breadcrumbs" aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList"><ol><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/"><span itemprop="name">Cauzlab</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/lab"><span itemprop="name">C-LAB</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/lab/build" aria-current="page"><span itemprop="name">Build walkthrough</span></a><meta itemprop="position" content="3"></li></ol></nav>
-    <p class="k">Build walkthrough · December 2026</p>
-    <h1 class="rise">How I built C-LAB.</h1>
+        <h1 class="rise">How I built C-LAB.</h1>
     <p class="lg-intro">I’m Cauz, and C-LAB is the home lab I share here on Cauzlab. I use it for media, files, DNS and game servers. I built the control panel and phone display to see what needs attention, follow transfers and manage the services in one place.</p>
     <p class="muted">I use existing software for the services themselves. My work is in connecting them, writing the interfaces and automation, and maintaining the setup.</p>
     <nav class="lg-index" aria-label="Walkthrough sections"><a href="#control-panel">Control panel</a><a href="#phone">Phone display</a><a href="#storage">Storage</a><a href="#recovery">Recovery</a><a href="#public-view">Public view</a></nav>
 
     <section id="control-panel" class="lg-bsec" aria-labelledby="panel-title">
-      <p class="k">01 / Control panel</p><h2 id="panel-title">Control panel</h2>
+      <h2 id="panel-title">Control panel</h2>
       <p>A server can have healthy containers and still have a failed upload or an old backup. The overview separates alerts, active work, resource use and service availability, so those problems have a place to show up.</p>
-      <figure><a href="/lab/images/control-panel.png" aria-label="Open full-size control panel preview"><img src="/lab/images/control-panel.png" width="1440" height="1100" alt="Control panel home with sample data: a headline count of what needs attention, a backup warning with its fix button, app tiles by group, and a machine panel with CPU, memory and disk" fetchpriority="high"></a><figcaption>Design preview of the panel, rendered with sample data. The values shown are not live lab readings.</figcaption></figure>
-      <div class="lg-notes"><div><h3>Daily navigation</h3><p>Cards and tables serve different jobs. Filters and view preferences stay in place when I return. Explore and the keyboard shortcut make the less-used pages reachable without filling the main screen.</p></div><div><h3>Service controls</h3><p>Opening an app and managing its container are separate actions. Details, logs and terminals stay close to the service; destructive actions keep their confirmation steps.</p></div></div>
+      <figure><a class="cut" href="/lab/images/panel-aurora.jpg" aria-label="Open the control panel picture full size"><img src="/lab/images/panel-aurora.jpg" width="2160" height="1215" alt="The control panel home page with sample data: “All quiet”, a card with processor, memory, disk and temperature, and each app as a sticker on a line of hills" fetchpriority="high"></a><figcaption>The real panel, filled with sample data. These are not live readings.</figcaption></figure>
+      <div class="lg-notes"><div><h3>Daily navigation</h3><p>The home page says in words what needs me, and puts every app on its own hill. Search opens with a keyboard shortcut and reaches the pages I use less.</p></div><div><h3>Service controls</h3><p>Opening an app and managing its container are separate actions. Details, logs and terminals stay close to the service; destructive actions keep their confirmation steps.</p></div></div>
     </section>
 
     <section id="phone" class="lg-bsec" aria-labelledby="phone-title">
-      <p class="k">02 / Phone display</p><h2 id="phone-title">Phone status display</h2>
-      <p>The landscape view keeps resources on the left, transfers and playback in the middle, and alerts and backup status on the right. Upload activity gets its own space instead of disappearing into a storage total.</p>
-      <figure><a href="/lab/images/phone-status.png" aria-label="Open full-size phone status preview"><img src="/lab/images/phone-status.png" width="1600" height="720" alt="Landscape phone display with sample data: a headline, a backup warning with a hold-to-act button, favourite app tiles and CPU, temperature, apps and backup readings" loading="lazy"></a><figcaption>Browser preview at 800 × 360 CSS pixels, with sample data. This is not a photograph of the device.</figcaption></figure>
-      <div class="lg-notes"><div><h3>Touch when needed</h3><p>Tap a card to expand its details. Swipe between Status and Clock / Calendar. The screen stays read-only; it has no service controls.</p></div><div><h3>Quiet at night</h3><p>Automatic night colours run from 22:00 to 07:00 in the display’s local time. Day and Night overrides are available on the screen.</p></div></div>
-      <figure><a href="/lab/images/phone-calendar.png" aria-label="Open full-size clock and calendar preview"><img src="/lab/images/phone-calendar.png" width="1600" height="720" alt="Phone clock and monthly calendar page in the plain dark theme" loading="lazy"></a><figcaption>The second page: local clock, monthly calendar and display controls. Rendered from the display’s own page in a browser; it carries no lab readings.</figcaption></figure>
+      <h2 id="phone-title">Phone status display</h2>
+      <p>A phone on its side shows the clock and one plain sentence on the left, and the apps with four readings on the right. Details opens transfers, playback, alerts and backups.</p>
+      <figure><a class="cut" href="/lab/images/phone-aurora.jpg" aria-label="Open the phone display picture full size"><img src="/lab/images/phone-aurora.jpg" width="1600" height="720" alt="The phone display with sample data: a large clock, “32 apps running”, eight app stickers and readings for CPU, temperature, apps and backup" loading="lazy"></a><figcaption>The display’s own page in a browser, with sample data. This is not a photograph of the phone.</figcaption></figure>
+      <div class="lg-notes"><div><h3>Touch when needed</h3><p>Tap a reading to see its details. Swipe between Status and Clock / Calendar. The screen stays read-only; it has no service controls.</p></div><div><h3>Quiet at night</h3><p>Automatic night colours run from 22:00 to 07:00 in the display’s local time. Day and Night overrides are available on the screen.</p></div></div>
+      <figure><a class="cut" href="/lab/images/phone-clock-aurora.jpg" aria-label="Open the clock and calendar picture full size"><img src="/lab/images/phone-clock-aurora.jpg" width="1600" height="720" alt="The phone’s second page: a large clock beside a month calendar" loading="lazy"></a><figcaption>The second page: the clock, a month calendar and the display controls.</figcaption></figure>
       <p>Missing data stays missing. A successful refresh does not make every source current, and one zero-speed reading does not prove an upload has stalled. The interface shows freshness and progress only when the source supplies them.</p>
     </section>
 
     <section id="storage" class="lg-bsec" aria-labelledby="storage-title">
-      <p class="k">03 / Storage</p><h2 id="storage-title">Media and storage</h2>
+      <h2 id="storage-title">Media and storage</h2>
       <p>The media setup combines local storage, Teldrive and Jellyfin. I added status reporting around the transfer flow so I can distinguish available capacity from work still in progress.</p>
       <ol class="lg-flow" aria-label="Media preparation flow"><li><strong>Cloud copy</strong>The existing cloud copy remains available.</li><li><strong>Local preparation</strong>A selected title can be copied to local storage for playback.</li><li><strong>Release local space</strong>The prepared local copy can be removed while retaining the cloud original.</li></ol>
       <p>This lets me prepare a title locally without creating a second library item to manage. Transfer reporting exposes the filename, operation and available progress information; it does not make up an ETA when the source cannot provide one.</p>
     </section>
 
     <section id="recovery" class="lg-bsec" aria-labelledby="recovery-title">
-      <p class="k">04 / Recovery</p><h2 id="recovery-title">Backups and recovery</h2>
+      <h2 id="recovery-title">Backups and recovery</h2>
       <p>Backup status belongs beside the services it protects. I keep the outcome and last successful backup visible, and keep recovery details in the control panel.</p>
       <div class="lg-notes"><div><h3>Checksums and restore checks</h3><p>A checksum can confirm that an archive matches its recorded hash. It cannot prove the application will recover. I treat isolated restore checks as separate evidence.</p></div><div><h3>Changes with a way back</h3><p>Before changing a running interface, I keep a copy of the previous files, test the new version and record what changed. Browser checks and checks on the physical phone are recorded separately.</p></div></div>
       <p>This is a home lab on a single workstation and a residential connection. Power, network and maintenance interruptions remain part of running it.</p>
     </section>
 
     <section id="public-view" class="lg-bsec" aria-labelledby="public-title">
-      <p class="k">05 / Public view</p><h2 id="public-title">Public status, private controls</h2>
+      <h2 id="public-title">Public status, private controls</h2>
       <p>The public status page reads a published snapshot. It does not connect visitors to the control panel. The screenshots here use sample data, and the public feed leaves out private addresses, file paths and account details.</p>
       <p>The private panel, phone display and public status page have different access roles. Showing the work does not require exposing the controls.</p>
       <p><a href="/lab">Open the public status page →</a></p>

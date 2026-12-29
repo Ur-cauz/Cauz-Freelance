@@ -8,10 +8,10 @@ export type NavItem = { href: string; label: string; icon: IconName; spy?: strin
 export type NavStatus = { tone: "ok" | "warn"; text: string; href: string } | null;
 
 /**
- * Lagoon chrome: floating glass top bar with tabs (desktop) and a floating tab bar (mobile).
- * The current section is marked while scrolling. These are the only two blurred layers on the page.
+ * The top bar with its links (wide screens) and a floating tab bar (phones and tablets).
+ * The current section is marked while scrolling.
  */
-export function SiteNav({ brand, items, status, cta }: { brand: string; items: NavItem[]; status: NavStatus; cta: { href: string; label: string } }) {
+export function SiteNav({ brand, items, status }: { brand: string; items: NavItem[]; status: NavStatus }) {
   const [current, setCurrent] = useState("top");
 
   useEffect(() => {
@@ -50,9 +50,6 @@ export function SiteNav({ brand, items, status, cta }: { brand: string; items: N
             {status.text}
           </a>
         ) : null}
-        <a className="lg-btn" href={cta.href}>
-          {cta.label}
-        </a>
       </header>
       <nav className="lg-tabbar lg-chrome" aria-label="Sections (mobile)">
         {items

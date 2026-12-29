@@ -7,7 +7,7 @@ import testimonialsJson from "@/content/testimonials.json";
 // so a bad commit from the dashboard never reaches production.
 
 export type Link = { label: string; href: string };
-export type Service = { title: string; note: string; items: string[]; links?: Link[] };
+export type Service = { title: string; note: string; items: string[]; sticker?: string; links?: Link[] };
 export type Step = { title: string; copy: string };
 
 export type Site = {
@@ -32,6 +32,9 @@ export type Project = {
   stack: string[];
   language?: string;
   stars?: number;
+  sticker?: string;
+  image?: string;
+  imageAlt?: string;
   live?: string;
   github?: string;
 };
@@ -65,6 +68,13 @@ function href(file: string, path: string, value: unknown): string {
   return fail(file, path, "an https:// or mailto: URL or a /path");
 }
 
+// A picture in public/stickers, by name.
+function sticker(file: string, path: string, value: unknown): string {
+  const raw = str(file, path, value, 40);
+  if (!/^[a-z-]+$/.test(raw)) fail(file, path, "the name of a file in public/stickers");
+  return raw;
+}
+
 function strList(file: string, path: string, value: unknown): string[] {
   if (!Array.isArray(value)) fail(file, path, "an array of strings");
   return value.map((item, i) => str(file, `${path}[${i}]`, item, 80));
@@ -94,6 +104,7 @@ function parseSite(raw: Record<string, unknown>): Site {
       title: str(f, `${at}.title`, s.title, 80),
       note: str(f, `${at}.note`, s.note, 200),
       items: strList(f, `${at}.items`, s.items),
+      ...(s.sticker === undefined ? {} : { sticker: sticker(f, `${at}.sticker`, s.sticker) }),
       ...(s.links === undefined ? {} : { links: list(f, `${at}.links`, s.links, (l, lat) => ({ label: str(f, `${lat}.label`, l.label, 40), href: href(f, `${lat}.href`, l.href) })) })
     })),
     process: list(f, "process", raw.process, (s, at) => ({ title: str(f, `${at}.title`, s.title, 80), copy: str(f, `${at}.copy`, s.copy, 300) })),
@@ -115,6 +126,8 @@ export const projects: Project[] = list("projects.json", "projects", projectsJso
   name: str("projects.json", `${at}.name`, p.name, 80),
   description: str("projects.json", `${at}.description`, p.description, 400),
   stack: strList("projects.json", `${at}.stack`, p.stack),
+  ...(p.sticker === undefined ? {} : { sticker: sticker("projects.json", `${at}.sticker`, p.sticker) }),
+  ...(p.image === undefined ? {} : { image: href("projects.json", `${at}.image`, p.image), imageAlt: str("projects.json", `${at}.imageAlt`, p.imageAlt, 200) }),
   ...(p.language === undefined ? {} : { language: str("projects.json", `${at}.language`, p.language, 40) }),
   ...(p.stars === undefined ? {} : { stars: count("projects.json", `${at}.stars`, p.stars) }),
   ...(p.live === undefined ? {} : { live: url("projects.json", `${at}.live`, p.live) }),

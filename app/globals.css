@@ -1,3 +1,2 @@
-/* Look and feel: Lagoon plain, the same design language as the C-LAB control panel. Tokens and components live in public/lagoon.css
- * (also linked directly by the static /lab pages). Dark only. */
-@import "../public/lagoon.css";
+/* Look and feel: the C-LAB Aurora look. Everything lives in public/aurora.css (also linked by the static /lab pages). Dark only. */
+@import "../public/aurora.css";

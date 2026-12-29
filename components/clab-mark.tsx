@@ -1,4 +1,4 @@
-// C-LAB mark: the ring takes the text colour and the L takes the lime accent (plain Lagoon palette, see lagoon.css .lg-mk).
+// C-LAB mark: the ring takes the text colour and the L takes the apricot accent (see aurora.css .lg-mk).
 export function ClabMark({ className = "lg-mk" }: { className?: string }) {
   return (
     <svg viewBox="0 0 256 256" className={className} aria-hidden="true" focusable="false">

@@ -164,7 +164,7 @@ export function ContactForm({ services, email }: { services: string[]; email: st
       {TURNSTILE_SITE_KEY ? (
         <>
           <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
-          <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="auto" />
+          <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="dark" />
         </>
       ) : null}
 
@@ -176,7 +176,7 @@ export function ContactForm({ services, email }: { services: string[]; email: st
             </>
           ) : (
             <>
-              Send enquiry <span aria-hidden="true">→</span>
+              Send it to me
             </>
           )}
         </button>

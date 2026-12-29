@@ -61,7 +61,7 @@ function ago(sec) {
   return Math.round(sec / 86400) + " d ago";
 }
 
-/* ---------- Gauge: same geometry and parts as the control panel (270-degree dial, ticks, W/C setpoints) ---------- */
+/* ---------- Gauge: a 270-degree dial that turns amber or red past its limits ---------- */
 function drawGauge(fig, { value, readText, unit, caption, warn, crit, tone: forced }) {
   const dial = $(".gauge-dial", fig);
   const cx = 60, cy = 60, r = 46;
@@ -78,21 +78,6 @@ function drawGauge(fig, { value, readText, unit, caption, warn, crit, tone: forc
   if (!val) {
     const svg = s("svg", { viewBox: "0 0 120 108", class: "gauge-svg", "aria-hidden": "true", focusable: "false" });
     svg.append(s("path", { d: arc, class: "g-track", pathLength: 100 }));
-    for (const [a, b, t] of [[warn, crit, "warn"], [crit, 100, "err"]]) {
-      if (!isNum(a) || !isNum(b)) continue;
-      const [ax, ay] = pt(frac(a), r + 7), [bx, by] = pt(frac(b), r + 7);
-      const large = (frac(b) - frac(a)) * 270 > 180 ? 1 : 0;
-      svg.append(s("path", { d: `M${ax.toFixed(2)} ${ay.toFixed(2)} A${r + 7} ${r + 7} 0 ${large} 1 ${bx.toFixed(2)} ${by.toFixed(2)}`, class: "g-band", "data-tone": t }));
-    }
-    for (let i = 0; i <= 10; i++) {
-      const [x1, y1] = pt(i / 10, r - 8), [x2, y2] = pt(i / 10, r - (i % 5 === 0 ? 13 : 10.5));
-      svg.append(s("line", { x1: x1.toFixed(2), y1: y1.toFixed(2), x2: x2.toFixed(2), y2: y2.toFixed(2), class: "g-tick" }));
-    }
-    for (const [v, t] of [[warn, "warn"], [crit, "err"]]) {
-      if (!isNum(v)) continue;
-      const [x1, y1] = pt(frac(v), r - 6), [x2, y2] = pt(frac(v), r + 11);
-      svg.append(s("line", { x1: x1.toFixed(2), y1: y1.toFixed(2), x2: x2.toFixed(2), y2: y2.toFixed(2), class: "g-sp", "data-tone": t }));
-    }
     val = s("path", { d: arc, class: "g-val", pathLength: 100, "stroke-dasharray": dash });
     svg.append(val);
     const read = h("div", { class: "gauge-read" }, h("span", { class: "val val-lg" }, h("span", { class: "val-n" }), h("span", { class: "val-u" })));
@@ -104,8 +89,7 @@ function drawGauge(fig, { value, readText, unit, caption, warn, crit, tone: forc
   $(".val-n", dial).textContent = readText;
   $(".val-u", dial).textContent = unit || "";
   $(".gauge-cap", fig).textContent = caption || "";
-  const sp = [isNum(warn) ? `W ${warn}` : null, isNum(crit) ? `C ${crit}` : null].filter(Boolean).join(" · ");
-  $(".gauge-sp", fig).textContent = sp ? `SP ${sp}` : "";
+  $(".gauge-sp", fig).textContent = isNum(warn) ? `Warns at ${warn}%` : "";
   fig.setAttribute("role", "img");
   fig.setAttribute("aria-label", `${$(".gauge-name", fig).textContent}: ${readText}${unit || ""}${tone === "err" ? ", critical" : tone === "warn" ? ", high" : ""}`);
 }
@@ -182,7 +166,6 @@ function render(d) {
   // Stale or dead data: keep the last known numbers but never colour them as current health.
   const S = feed.stale, T = (tone) => (S ? "info" : tone), last = S ? "Last known: " : "";
 
-  $("#uptime-text").textContent = host.uptime_human ? `Up ${host.uptime_human}` : "";
   $("#sp-up").textContent = host.uptime_human || "–";
   $("#sp-mem").textContent = isNum(m.mem_total_gib) ? `${fmt(m.mem_total_gib)} GiB RAM` : "–";
   $("#sp-disk").textContent = isNum(m.disk_total_gib) ? `${fmt(m.disk_total_gib)} GiB SSD storage` : "–";
@@ -191,7 +174,7 @@ function render(d) {
   drawGauge(g("cpu"), { value: m.cpu_percent, readText: fmt(m.cpu_percent, 1), unit: "%", caption: `${host.cpu_threads || "–"} threads`, warn: 85, crit: 95 });
   drawGauge(g("mem"), { value: m.mem_percent, readText: fmt(m.mem_percent, 1), unit: "%", caption: isNum(m.mem_used_gib) ? `${fmt(m.mem_used_gib, 1)} / ${fmt(m.mem_total_gib, 1)} GiB` : "", warn: 85, crit: 92 });
   drawGauge(g("disk"), { value: m.disk_percent, readText: fmt(m.disk_percent, 1), unit: "%", caption: isNum(m.disk_used_gib) ? `${fmt(m.disk_used_gib)} / ${fmt(m.disk_total_gib)} GiB used` : "", warn: 85, crit: 95 });
-  drawGauge(g("ct"), { value: a.tot ? (a.up / a.tot) * 100 : null, readText: String(a.up), unit: a.tot ? `/${a.tot}` : "", caption: S ? "Last known" : allUp ? "All running" : `${a.bad} not healthy`, tone: S ? "off" : allUp ? "" : "err" });
+  drawGauge(g("ct"), { value: a.tot ? (a.up / a.tot) * 100 : null, readText: String(a.up), unit: a.tot ? `/${a.tot}` : "", caption: S ? "Last known" : allUp ? "All running" : `${a.bad} not healthy`, tone: S ? "off" : allUp ? "" : "warn" });
 
   tile("alerts", S ? "" : alarms ? "err" : allUp ? "ok" : "warn", String(alarms), "active", last + (alarms ? "Something needs attention" : allUp ? "All systems normal. Every service is up." : `No alerts raised, but ${a.bad} service${a.bad === 1 ? " is" : "s are"} not healthy`));
   tile("backup", S ? "" : a.backup === "ok" ? "ok" : a.backup === "running" ? "warn" : "err", a.backup === "ok" ? "OK" : a.backup === "running" ? "Running" : "Check", "", last + (isNum(b.last_success_at) ? `Last good backup ${ago(b.last_success_age_seconds)}` : "No good backup on record"));

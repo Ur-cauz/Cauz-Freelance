@@ -39,3 +39,14 @@ Canonical URLs, sitemap base and social-image URLs still use `https://cauz.is-a.
 ## 2026-12-10: Lagoon plain restyle (supersedes the mint/coral palette and both themes above)
 
 The public pages (`/`, `/lab`, `/lab/build`, `/client-status`) now use the C-LAB control panel's Lagoon plain design: dark only, neutral surfaces, one lime accent, Inter self-hosted, floating glass top bar plus a mobile tab bar, no sidebar, no theme toggle. Everything lives in `public/lagoon.css` (replaces `tokens.css`, `panel.css`, `showcase.css`, `lab/lab.css`, `lab/hosting.css`). Source of truth: `docs/design/ayaan-dashboard-v2-2026-12-08/` in the homeserver repo. `/lab` leads with a status sentence computed from the real snapshot (it never says "running" when services are stopped, stale or unreachable). Preview images are the design mockups (sample data) plus the display's own clock page; social cards are rebuilt with `scripts/render-social.cjs` as `*-lagoon-v1.png`. Tests: `tests/*.browser.cjs` accept `CHROMIUM_PATH`.
+
+## 2026-12-29: Aurora look (supersedes Lagoon plain)
+
+The public pages (`/`, `/lab`, `/lab/build`, `/client-status`) now match the current C-LAB dashboard: dark teal sky, hills, die-cut stickers, one apricot action colour, Schibsted Grotesk.
+
+- `public/aurora.css` replaces `public/lagoon.css`. The `lg-*` class names and the ids that `public/lab/app.js` and the tests use did not change.
+- `public/sky.svg`, `public/hills*.svg` and `public/stickers/*.svg` are plain files, so the strict `/lab` policy still allows no inline scripts or styles.
+- A project's `sticker` in `content/projects.json` puts it on the hills of the home page; the first eight show, C-LAB included.
+- Screenshots in `public/lab/images/` are the real dashboard and phone display with sample data.
+- `public/social/*-aurora-v1.png` come from `scripts/render-social.cjs`.
+- `/client-status` changed colours and font only. `viewer.js` and its policy are untouched.
