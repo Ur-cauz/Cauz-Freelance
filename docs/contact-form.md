@@ -1,4 +1,4 @@
-# Integration setup
+# Setting up the contact form
 
 Set these in Vercel (Project → Settings → Environment Variables) for
 Production and Preview. Locally, put them in `.env.local` (git-ignored).
@@ -11,7 +11,7 @@ Production and Preview. Locally, put them in `.env.local` (git-ignored).
 
 Nothing is stored server-side: no database, no lead or analytics files.
 Content (projects, testimonials, copy) lives in `content/*.json`; see
-`content/README.md`.
+[`content/README.md`](../content/README.md).
 
 ## Contact API (`POST /api/contact`)
 
