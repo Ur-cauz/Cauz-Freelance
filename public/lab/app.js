@@ -4,7 +4,7 @@
  * Gauge, tile, badge and LED markup follow the control panel (dashboard/public/app.js). */
 "use strict";
 
-const FEED = "https://api.github.com/repos/Ur-cauz/lab-status-data/contents/status.json?ref=main";
+const FEED = "https://api.github.com/repos/qcauz/lab-status-data/contents/status.json?ref=main";
 const POLL_MS = 60000;
 const STALE_S = 300;
 const DEAD_S = 1800;

@@ -22,7 +22,7 @@ const canonical='https://www.cauzlab.in';
    if(route==='/') {
      const data=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
      const site=data['@graph'].find(x=>x['@type']==='WebSite');assert.equal(site.name,'Cauzlab');assert(site.alternateName.includes('Cauz'));assert.equal(site.url,canonical+'/');
-     const person=data['@graph'].find(x=>x['@type']==='Person');assert.equal(person.name,'Cauz');assert.deepEqual(person.sameAs,['https://github.com/Ur-cauz']);
+     const person=data['@graph'].find(x=>x['@type']==='Person');assert.equal(person.name,'Cauz');assert.deepEqual(person.sameAs,['https://github.com/qcauz']);
    } else {
      assert(response.headers()['content-security-policy'].includes("script-src 'self';"));
      const items=page.locator('[itemtype="https://schema.org/ListItem"]');assert.equal(await items.count(),route==='/lab'?2:3);

@@ -17,7 +17,7 @@ function section(title, rows) {
 async function refresh() {
   try {
     const options = {cache:"no-store", credentials:"omit", signal:AbortSignal.timeout(15000)};
-    const primary = "https://api.github.com/repos/Ur-cauz/lab-status-data/contents/clients.json";
+    const primary = "https://api.github.com/repos/qcauz/lab-status-data/contents/clients.json";
     let snapshot;
     try {
       const response = await fetch(primary, options);
@@ -26,7 +26,7 @@ async function refresh() {
       snapshot = JSON.parse(atob(file.content));
     } catch {
       // Shared networks can hit the unauthenticated API quota. Raw CDN data can lag.
-      const response = await fetch("https://raw.githubusercontent.com/Ur-cauz/lab-status-data/main/clients.json", options);
+      const response = await fetch("https://raw.githubusercontent.com/qcauz/lab-status-data/main/clients.json", options);
       if (!response.ok) throw Error();
       snapshot = await response.json();
     }

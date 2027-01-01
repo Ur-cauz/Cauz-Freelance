@@ -182,7 +182,7 @@ export default async function HomePage() {
           </ul>
           <p className="li-more">
             There is more on{" "}
-            <a href="https://github.com/Ur-cauz" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/qcauz" target="_blank" rel="noopener noreferrer">
               my GitHub
             </a>
             .

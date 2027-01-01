@@ -1,6 +1,6 @@
 // Small live fact for the hero chip: containers up, from the same public snapshot /lab reads.
 // Fetched on the server (ISR, 2 min), so no browser request and no CSP change. Anything odd or stale returns null and the chip is hidden.
-const FEED = "https://raw.githubusercontent.com/Ur-cauz/lab-status-data/main/status.json";
+const FEED = "https://raw.githubusercontent.com/qcauz/lab-status-data/main/status.json";
 const MAX_AGE_S = 600;
 
 export type LabLive = { up: number; total: number; unhealthy: number; online: boolean };

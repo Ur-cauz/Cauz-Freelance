@@ -8,7 +8,7 @@
       "PCB design"
     ],
     "stars": 2,
-    "github": "https://github.com/Ur-cauz/CJAM",
+    "github": "https://github.com/qcauz/CJAM",
     "sticker": "cjam",
     "image": "/cjam.jpg",
     "imageAlt": "A hand holding the CJAM circuit board, with three antennas along its top edge"
@@ -33,7 +33,7 @@
       "Navidrome"
     ],
     "live": "https://cauzify.vercel.app",
-    "github": "https://github.com/Ur-cauz/Cauzify",
+    "github": "https://github.com/qcauz/Cauzify",
     "sticker": "music"
   },
   {
@@ -44,7 +44,7 @@
       "Next.js",
       "SSH"
     ],
-    "github": "https://github.com/Ur-cauz/Bot-Monitor",
+    "github": "https://github.com/qcauz/Bot-Monitor",
     "sticker": "dashboard"
   },
   {
@@ -56,7 +56,7 @@
       "Embedded"
     ],
     "stars": 1,
-    "github": "https://github.com/Ur-cauz/ESP32-Game-Box",
+    "github": "https://github.com/qcauz/ESP32-Game-Box",
     "sticker": "gamebox"
   },
   {
@@ -68,7 +68,7 @@
       "Next.js",
       "PWA"
     ],
-    "github": "https://github.com/Ur-cauz/WasherOS"
+    "github": "https://github.com/qcauz/WasherOS"
   },
   {
     "name": "Leaderboard Bot",
@@ -78,7 +78,7 @@
       "Discord bot",
       "Dashboard"
     ],
-    "github": "https://github.com/Ur-cauz/Leaderboard-Bot",
+    "github": "https://github.com/qcauz/Leaderboard-Bot",
     "sticker": "trophy"
   }
 ]
